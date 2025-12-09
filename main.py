@@ -62,7 +62,12 @@ if __name__ == "__main__":
             print("Wrong input. Try again")
             continue
 
+
         next_node = apply_choice(choice, state, nodes)
+        # 新增：如果有結果描述，先打印出來
+        if "result" in choice and choice["result"]:
+            print("\nresult:", choice["result"])
+
         if next_node is None:
             print("\n=== Game over ===")
             print("Current state:", state)
