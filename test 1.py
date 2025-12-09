@@ -51,14 +51,136 @@ script_data = {
     },
     "bad_end_2": {"text": "【BAD END】錯失良機，海格失望地離開了。", "options": []},
 
-    # ... (以下省略 CH3 到 CH10 的內容，請使用之前的完整版數據) ...
-    # 為了縮短篇幅，這裡只列出前兩章作為示範。
-    # 請將完整的 script_data 複製到這裡。
+    # --- 第三章 ---
+    "ch3": {
+        "text": "【第三章：火車上的社交】\n榮恩與馬份先後出現。",
+        "options": [
+            {"text": "A. 請榮恩吃零食", "next": "ch4", "effect": None},
+            {"text": "B. 接受馬份的握手", "next": "ch4", "effect": None},
+            {"text": "C. 獨自看書", "next": "ch4", "effect": None}
+        ]
+    },
+
+    # --- 第四章 (屬性鎖定) ---
+    "ch4": {
+        "text": "【第四章：分類帽的決斷】\n分類帽在你頭上低語...",
+        "options": [
+            {"text": "A. 不要史萊哲林 (葛來分多)", "next": "ch5", "effect": "set_gryffindor"},
+            {"text": "B. 我要變得強大 (史萊哲林)", "next": "ch5", "effect": "set_slytherin"},
+            {"text": "C. 我想追求智慧 (雷文克勞)", "next": "ch5", "effect": "set_ravenclaw"}
+        ]
+    },
+
+    # --- 第五章 ---
+    "ch5": {
+        "text": "【第五章：魔藥學的刁難】\n石內卜教授正在點名羞辱你。",
+        "options": [
+            {"text": "A. 老實回答不知道", "next": "ch6", "effect": None},
+            {"text": "B. 頂嘴", "next": "ch6", "effect": None},
+            # 條件選項：限史萊哲林
+            {"text": "C. 私下找石內卜 (限史萊哲林)", "next": "ch6", "effect": "get_potion_bonus", "condition": "is_slytherin"}
+        ]
+    },
+
+    # --- 第六章 ---
+    "ch6": {
+        "text": "【第六章：午夜決鬥】\n為了躲避飛七，你們誤入三樓禁區走廊。",
+        "options": [
+            {"text": "A. 使用「阿羅哈美拉」開鎖", "next": "ch7", "effect": None},
+            {"text": "B. 投降或逃跑失敗", "next": "bad_end_3", "effect": None}
+        ]
+    },
+    "bad_end_3": {"text": "【BAD END】你被學校開除了。", "options": []},
+
+    # --- 第七章 (邏輯分支點) ---
+    "ch7": {
+        "text": "【第七章：萬聖節巨怪】\n巨怪闖入，妙麗還在女廁裡！",
+        "options": [
+            # 葛來分多/雷文克勞 選項
+            {"text": "A. 衝去救人 (獲得隊友)", "next": "ch8", "effect": "get_trio", "condition": "not_slytherin"},
+            {"text": "B. 逃跑找老師 (失去隊友)", "next": "bad_end_4", "effect": None, "condition": "not_slytherin"},
+            # 史萊哲林 選項
+            {"text": "A. 聽馬份的話跟蹤石內卜", "next": "ch8", "effect": "solo_mode", "condition": "is_slytherin"},
+            {"text": "B. 違反馬份建議去救人", "next": "ch8", "effect": "solo_mode", "condition": "is_slytherin"}
+        ]
+    },
+    "bad_end_4": {"text": "【BAD END】妙麗重傷退學，友誼破裂，遊戲結束。", "options": []},
+
+    # --- 第八章 ---
+    "ch8": {
+        "text": "【第八章：禁忌森林】\n看見黑影在喝獨角獸的血。",
+        "options": [
+            {"text": "A. 僵在原地等待救援", "next": "logic_check_ch9_1", "effect": None},
+            # 條件選項：需爬說嘴
+            {"text": "B. 聆聽低語 (需爬說嘴)", "next": "logic_check_ch9_1", "effect": "get_intel",
+             "condition": "has_parseltongue"},
+            {"text": "C. 攻擊或逃跑", "next": "bad_end_5", "effect": None}
+        ]
+    },
+    "bad_end_5": {"text": "【BAD END】你被黑影殺死了。", "options": []},
+
+    # --- 第九章 Pt1 (棋局) ---
+    # 這裡由 logic_check_ch9_1 決定跳轉到 ch9_part1_ron 或 ch9_part1_solo
+    "ch9_part1_ron": {
+        "text": "【第九章 Pt1：巫師棋】\n你有榮恩在身邊。",
+        "options": [
+            {"text": "A. 同意榮恩犧牲", "next": "logic_check_ch9_2", "effect": None}
+        ]
+    },
+    "ch9_part1_solo": {
+        "text": "【第九章 Pt1：巫師棋】\n你必須自己下這盤棋。",
+        "options": [
+            {"text": "A. 依靠智力冷酷計算", "next": "logic_check_ch9_solo_result", "effect": None},
+            {"text": "B. 試圖作弊", "next": "bad_end_6", "effect": None}
+        ]
+    },
+    "bad_end_6": {"text": "【BAD END】棋局敗北，你被白皇后刺穿。", "options": []},
+
+    # --- 第九章 Pt2 (魔藥) ---
+    # 這裡由 logic_check_ch9_2 決定跳轉
+    "ch9_part2_hermione": {
+        "text": "【第九章 Pt2：火焰與魔藥】\n妙麗瞬間解開了謎題。",
+        "options": [
+            {"text": "A. 前往最後一關", "next": "logic_check_ch10", "effect": None}
+        ]
+    },
+    "ch9_part2_solo": {
+        "text": "【第九章 Pt2：火焰與魔藥】\n沒有妙麗，只能靠自己。",
+        "options": [
+            {"text": "A. 隨便喝一瓶", "next": "bad_end_7", "effect": None},
+            # 條件選項：需魔藥加成
+            {"text": "B. 分析氣味 (需魔藥加成)", "next": "logic_check_ch10", "effect": None, "condition": "has_potion_bonus"}
+        ]
+    },
+    "bad_end_7": {"text": "【BAD END】那是劇毒的蕁麻酒。你倒下了。", "options": []},
+
+    # --- 第十章 (結局分支) ---
+    # 葛來分多路線
+    "ch10_gryffindor": {
+        "text": "【最終決戰】佛地魔逼你交出魔法石。",
+        "options": [
+            {"text": "A. 我永遠不會加入你！(抵抗)", "next": "true_end", "effect": None},
+            {"text": "B. 交出石頭", "next": "bad_end_8", "effect": None},
+            {"text": "C. 用蛇語命令奎若 (隱藏)", "next": "secret_end", "effect": None, "condition": "can_trigger_secret"}
+        ]
+    },
+    # 史萊哲林路線
+    "ch10_slytherin": {
+        "text": "【最終決戰】佛地魔：「世上沒有善惡，只有力量。」",
+        "options": [
+            {"text": "A. 教導我 (加入)", "next": "villain_end", "effect": None},
+            {"text": "B. 我不屬於任何人 (背叛)", "next": "rival_end", "effect": None},
+            {"text": "C. 用蛇語命令奎若 (隱藏)", "next": "secret_end", "effect": None, "condition": "can_trigger_secret"}
+        ]
+    },
+
+    # --- 結局 ---
+    "true_end": {"text": "【TRUE END】傳奇的開始\n母親的愛保護了你，葛來分多贏得學院盃。", "options": []},
+    "bad_end_8": {"text": "【BAD END】黑暗降臨\n佛地魔復活了，世界陷入黑暗。", "options": []},
+    "villain_end": {"text": "【VILLAIN END】黑魔王的學徒\n你成為了史上最強大的食死人。", "options": []},
+    "rival_end": {"text": "【RIVAL END】新魔王誕生\n你摧毀了奎若，帶著石頭成為第三勢力。", "options": []},
+    "secret_end": {"text": "【SECRET END】狡猾的勝利\n你利用情報與蛇語智取了黑魔王。", "options": []},
 }
-
-
-# (請在此處貼上完整的 script_data)
-# ...
 
 # ==========================================
 # 3. 邏輯判定函數 (Logic Handlers)
