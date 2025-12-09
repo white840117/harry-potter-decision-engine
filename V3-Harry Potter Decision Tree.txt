@@ -1,199 +1,201 @@
 ============================================================
-GAME: Harry Potter: Decisions of Destiny
-VERSION: 3.0 (Final Full Version - Includes Skills and Hidden Routes)
-NOTES:
-1. This script contains core variables: 【House】, 【Companions】, 【Skills】[cite: 1].
-2. Items with [Hidden Option] only appear when specific conditions are met[cite: 1].
+遊戲名稱：哈利波特：命運的抉擇 (Harry Potter: Decisions of Destiny)
+版本：3.2 (最終修訂版)
+說明：
+1. 基於 V3 架構，保持簡潔。
+2. 修正第九章智力來源。
+3. 修正第十章隱藏結局條件 (需同時具備技能與情報)。
 ============================================================
 
-【CHAPTER 1: The Vanishing Glass】
-SCENE: Dudley shoves you aside and is pressed against the glass. The python is looking at you[cite: 1].
+【第一章：爬蟲館的意外 (The Vanishing Glass)】
+場景：達力把你推開，趴在玻璃上。蟒蛇正看著你。
 
-[Option A] Stare at the glass angrily, imagining it vanishing[cite: 1].
-   -> RESULT: The glass vanishes, Dudley falls into the water[cite: 1].
-   -> STATE UPDATE: 【Magic Awakened】 [cite: 1]
-   -> JUMP TO: Chapter 2 [cite: 1]
+[選項 A] 憤怒地盯著玻璃，想像它消失。
+   -> 結果：玻璃消失，達力落水。
+   -> 狀態更新：【魔力覺醒】
+   -> 跳轉：第二章
 
-[Option B] Swallow your anger and walk away silently[cite: 1].
-   -> RESULT: [BAD END - Mundane Ending] You suppress your gift and spend your life in the cupboard under the stairs[cite: 1].
+[選項 B] 忍氣吞聲，默默走開。
+   -> 結果：[BAD END - 平凡結局] 你壓抑了天賦，一生都在樓梯下的儲藏室度過。
 
-[Option C] Try speaking to the snake in a hiss[cite: 1].
-   -> RESULT: The snake responds: "Brazil, that is my home." [cite: 1]
-   -> SKILL GAINED: 【Parseltongue (爬說嘴)】 [cite: 1]
-   -> JUMP TO: Chapter 2 [cite: 1]
-
-============================================================
-
-【CHAPTER 2: The Keeper of Keys】
-SCENE: Stormy night. Hagrid bursts in and hands you a crushed cake[cite: 2].
-
-[Option A] Eat the cake and ask about your background[cite: 2].
-   -> RESULT: You learn your parents were heroes killed by Voldemort[cite: 2].
-   -> JUMP TO: Chapter 3 [cite: 2]
-
-[Option B] Refuse to believe in magic[cite: 2].
-   -> RESULT: [BAD END - Missed Opportunity] Hagrid leaves, and you lose your entry qualification[cite: 2].
+[選項 C] 試著用嘶嘶聲跟蛇說話。
+   -> 結果：蛇回應了你：「巴西，那是我的故鄉。」
+   -> 技能獲得：【爬說嘴 (Parseltongue)】
+   -> 跳轉：第二章
 
 ============================================================
 
-【CHAPTER 3: The Hogwarts Express】
-SCENE: On the Hogwarts Express. Ron enters looking for a seat, followed by Malfoy's provocation[cite: 2].
+【第二章：海格與信 (The Keeper of Keys)】
+場景：暴風雨夜，海格撞門而入，遞給你一塊壓扁的蛋糕。
 
-[Option A] Offer Ron a snack, ignore Malfoy[cite: 2].
-   -> RESULT: Become friends with Ron[cite: 2].
-   -> TENDENCY: 【Gryffindor ++】 [cite: 2]
-   -> JUMP TO: Chapter 4 [cite: 2]
+[選項 A] 吃蛋糕，詢問身世。
+   -> 結果：得知父母是被佛地魔殺害的英雄。
+   -> 跳轉：第三章
 
-[Option B] Find Ron shabby, accept Malfoy's handshake[cite: 2].
-   -> RESULT: Ally with Malfoy; Ron is hurt and leaves[cite: 2].
-   -> TENDENCY: 【Slytherin ++】 [cite: 2]
-   -> JUMP TO: Chapter 4 [cite: 2]
-
-[Option C] Ignore everyone and read alone[cite: 2].
-   -> TENDENCY: 【Ravenclaw ++】 [cite: 2]
-   -> JUMP TO: Chapter 4 [cite: 2]
+[選項 B] 拒絕相信魔法。
+   -> 結果：[BAD END - 錯失良機] 海格離開，你失去了入學資格。
 
 ============================================================
 
-【CHAPTER 4: The Sorting Hat】
-*** CORE DIVERGENCE: Determines later companions and routes *** [cite: 3]
+【第三章：火車上的社交 (The Hogwarts Express)】
+場景：霍格華茲特快車上。榮恩進來找座位，隨後馬份出現挑釁。
 
-[Option A] "Not Slytherin!" (Courage) [cite: 3]
-   -> RESULT: Sorted into 【Gryffindor】[cite: 3].
-   -> COMPANIONS GAINED: Ron, Hermione (Unlock Required) [cite: 3]
-   -> ROUTE LOCKED: Canonical Hero Route [cite: 3]
+[選項 A] 請榮恩吃零食，無視馬份。
+   -> 結果：與榮恩成為好友。
+   -> 跳轉：第四章
 
-[Option B] "I want to be powerful, make me famous!" (Ambition) [cite: 3]
-   -> RESULT: Sorted into 【Slytherin】[cite: 3].
-   -> COMPANION GAINED: Malfoy (Usually no Hermione support on this route) [cite: 3]
-   -> ROUTE LOCKED: Ambition/Dark Route [cite: 3]
+[選項 B] 覺得榮恩寒酸，接受馬份的握手。
+   -> 結果：與馬份結盟，榮恩受傷離開。
+   -> 跳轉：第四章
 
-[Option C] "I want to pursue knowledge." (Wisdom) [cite: 3]
-   -> RESULT: Sorted into 【Ravenclaw】[cite: 3].
-   -> ROUTE LOCKED: Solo Deduction Route [cite: 3]
+[選項 C] 誰都不理，獨自看書。
+   -> 結果：成為獨行俠。
+   -> 跳轉：第四章
 
 ============================================================
 
-【CHAPTER 5: The Potions Master】
-SCENE: Snape's classroom roll call[cite: 3].
+【第四章：分類帽的決斷 (The Sorting Hat)】
+*** 核心分歧點：決定後續隊友與路線 ***
 
-[Option A] Answer truthfully, "I don't know." [cite: 3]
-   -> RESULT: Gryffindor loses points / Other Houses ignored[cite: 3].
-   -> JUMP TO: Chapter 6 [cite: 3]
+[選項 A] 「不要史萊哲林！」(勇氣)
+   -> 結果：分入【葛來分多】。
+   -> 屬性：【智力 = 普通】
+   -> 獲得隊友：榮恩、妙麗 (需解鎖)
+   -> 路線鎖定：正史英雄路線
 
-[Option B] Talk back: "Why don't you ask Hermione?" [cite: 3]
-   -> RESULT: Detention, miss a learning opportunity[cite: 3].
-   -> JUMP TO: Chapter 6 [cite: 3]
+[選項 B] 「我要變得強大，讓我成名！」(野心)
+   -> 結果：分入【史萊哲林】。
+   -> 屬性：【智力 = 高】
+   -> 獲得隊友：馬份 (此路線通常無妙麗協助)
+   -> 路線鎖定：野心/黑化路線
 
-[Option C] [Condition Check: Slytherin Only] Find Snape privately after class to show your talent[cite: 3].
-   -> PLOT: You demonstrate a desire for power; Snape gives you rare guidance[cite: 3, 4].
-   -> SKILL GAINED: 【Potions Bonus (魔藥學加成)】 [cite: 4]
-   -> JUMP TO: Chapter 6 [cite: 4]
-
-============================================================
-
-【CHAPTER 6: The Midnight Duel】
-SCENE: Accidentally enter the forbidden third-floor corridor, facing a locked door[cite: 4].
-
-[Option A] Use "Alohomora" to unlock it[cite: 4].
-   -> RESULT: Discover the Three-Headed Dog[cite: 4].
-   -> JUMP TO: Chapter 7 [cite: 4]
-
-[Option B] Surrender or fail to escape[cite: 4].
-   -> RESULT: [BAD END - Expelled] [cite: 4]
+[選項 C] 「我想追求智慧。」(智慧)
+   -> 結果：分入【雷文克勞】。
+   -> 屬性：【智力 = 高】
+   -> 路線鎖定：獨行解謎路線
 
 ============================================================
 
-【CHAPTER 7: The Troll】
-*** PLOT DIVERGENCE POINT *** [cite: 4]
+【第五章：魔藥學的刁難 (The Potions Master)】
+場景：石內卜課堂點名。
 
-[Situation 1: Gryffindor / Ravenclaw Route] [cite: 4]
-   [Option A] Rush to save Hermione, stick the wand up its nose! [cite: 4]
-      -> RESULT: 【Golden Trio Bond (鐵三角羈絆)】 formed. Hermione joins the party[cite: 4].
-      -> JUMP TO: Chapter 8 [cite: 4]
-   [Option B] Run away to find a teacher[cite: 4].
-      -> RESULT: [BAD END - Broken Friendship] Hermione severely injured and leaves school; later challenges become extremely difficult[cite: 4].
+[選項 A] 老實回答不知道。
+   -> 結果：葛來分多扣分 / 其他學院無視。
+   -> 跳轉：第六章
 
-[Situation 2: Slytherin Route] [cite: 4]
-   [Option A] Follow Malfoy: "Leave the Mudblood, let's track Snape." [cite: 3, 4]
-      -> RESULT: Witness Snape's leg wound. Hermione leaves school; you become a cold loner[cite: 4, 5].
-      -> STATE UPDATE: 【No Hermione Support (無妙麗支援)】 [cite: 5]
-      -> JUMP TO: Chapter 8 [cite: 5]
-   [Option B] Disobey Malfoy's advice and go save Hermione[cite: 5].
-      -> RESULT: Rescued her but is ostracized by Slytherin. Hermione remains suspicious of you[cite: 5].
-      -> JUMP TO: Chapter 8 [cite: 5]
+[選項 B] 頂嘴：「為什麼不問妙麗？」
+   -> 結果：被關禁閉，錯失學習機會。
+   -> 跳轉：第六章
+
+[選項 C] [條件判定：限史萊哲林] 課後私下找石內卜展現天賦。
+   -> 劇情：你展現了對權力的渴望，石內卜破例指導你一點技巧。
+   -> 技能獲得：【魔藥學加成 (Potions Bonus)】
+   -> 跳轉：第六章
 
 ============================================================
 
-【CHAPTER 8: The Forbidden Forest】
-SCENE: Encounter a dark figure drinking blood[cite: 5].
+【第六章：午夜決鬥 (The Midnight Duel)】
+場景：誤入三樓禁區，面對鎖住的門。
 
-[Option A] Freeze and wait for rescue[cite: 5].
-   -> RESULT: Rescued by the centaur Firenze[cite: 5].
-   -> JUMP TO: Chapter 9 [cite: 5]
+[選項 A] 使用「阿羅哈美拉」開鎖。
+   -> 結果：發現三頭犬。
+   -> 跳轉：第七章
 
-[Hidden Option B] [Condition Check: Must have 【Parseltongue】] Listen closely to the dark figure's whispers[cite: 5].
-   -> PLOT: You understand Parseltongue, realizing it is Voldemort and that he is extremely weak[cite: 5].
-   -> INFORMATION GAINED: 【The Dark Lord's Weakness (黑魔王的弱點)】 [cite: 5]
-   -> JUMP TO: Chapter 9 [cite: 5]
-
-[Option C] Attack or try to flee[cite: 5].
-   -> RESULT: [BAD END - Death] [cite: 5]
+[選項 B] 投降或逃跑失敗。
+   -> 結果：[BAD END - 退學]
 
 ============================================================
 
-【CHAPTER 9 Part 1: Wizard's Chess】 [cite: 5]
+【第七章：萬聖節巨怪 (The Troll)】
+*** 劇情分歧點 ***
 
-[Situation 1: With Companion "Ron"] [cite: 5]
-   [Option A] Agree to Ron's sacrifice[cite: 5].
-      -> RESULT: Ron falls; you win tearfully[cite: 5].
-      -> JUMP TO: Chapter 9 Part 2 [cite: 5]
+[情況 1：葛來分多 / 雷文克勞 路線]
+   [選項 A] 衝去救妙麗，插鼻孔！
+      -> 結果：【鐵三角羈絆】結成。妙麗加入隊伍。
+      -> 跳轉：第八章
+   [選項 B] 逃跑找老師。
+      -> 結果：[BAD END - 友誼破裂] 妙麗重傷退學，後續關卡難度極大提升。
 
-[Situation 2: Without Ron (Slytherin/Solo)] [cite: 5]
-   [Option A] Play the game yourself, sacrifice pieces[cite: 5].
-      -> CHECK: If 【Intellect (智力)】 is High (Ravenclaw/Slytherin) -> Win[cite: 5].
-      -> CHECK: If 【Intellect (智力)】 is Low -> [BAD END - Defeated in Chess (棋局敗北)][cite: 5].
-   [Option B] Cheat[cite: 5].
-      -> RESULT: [BAD END - Killed] [cite: 5]
+[情況 2：史萊哲林 路線]
+   [選項 A] 聽馬份的話：「別管那個麻瓜種，我們去跟蹤石內卜。」
+      -> 結果：目擊石內卜腿上的傷口。妙麗退學，你成為冷酷的獨行俠。
+      -> 狀態更新：【無妙麗支援】
+      -> 跳轉：第八章
+   [選項 B] 違反馬份建議，去救妙麗。
+      -> 結果：救了人但被史萊哲林排擠。妙麗對你抱持懷疑態度。
+      -> 跳轉：第八章
 
 ============================================================
 
-【CHAPTER 9 Part 2: The Potions Fire】
-SCENE: Black fire blocking the way, seven potions on the table[cite: 5].
+【第八章：禁忌森林 (The Forbidden Forest)】
+場景：遇見黑影喝血。
 
-[Situation 1: With Companion "Hermione"] [cite: 5]
-   -> PLOT: Hermione instantly solves the puzzle, pointing to the correct bottle[cite: 6].
-   -> JUMP TO: Chapter 10 [cite: 6]
+[選項 A] 僵在原地等待救援。
+   -> 結果：人馬費倫澤救援。
+   -> 跳轉：第九章
 
-[Situation 2: Without Hermione (Slytherin/Solo)] [cite: 6]
-   [Option A] Drink a random bottle[cite: 6].
-      -> RESULT: [BAD END - Death by Poison (劇毒身亡)] Probabilistic death[cite: 6].
+[隱藏選項 B] [條件判定：需擁有【爬說嘴】] 仔細聆聽黑影的低語。
+   -> 劇情：你聽懂了蛇語，得知那是佛地魔，且他極度虛弱。
+   -> 獲得情報：【黑魔王的弱點】
+   -> 跳轉：第九章
+
+[選項 C] 攻擊或逃跑。
+   -> 結果：[BAD END - 死亡]
+
+============================================================
+
+【第九章 Part 1: 巫師棋 (Wizard's Chess)】
+
+[情況 1：有隊友「榮恩」]
+   [選項 A] 同意榮恩犧牲。
+      -> 結果：榮恩倒下，你含淚獲勝。
+      -> 跳轉：第九章 Part 2
+
+[情況 2：無榮恩 (史萊哲林/獨行)]
+   [選項 A] 自己下棋，犧牲棋子。
+      -> 判定：若【智力 = 高】(雷文克勞/史萊哲林) -> 獲勝。
+      -> 判定：若【智力 = 普通】 -> [BAD END - 棋局敗北]
+   [選項 B] 作弊。
+      -> 結果：[BAD END - 被殺]
+
+============================================================
+
+【第九章 Part 2: 火焰與魔藥 (The Potions Fire)】
+場景：黑色火焰擋路，桌上有七瓶魔藥。
+
+[情況 1：有隊友「妙麗」]
+   -> 劇情：妙麗瞬間解題，指出正確瓶子。
+   -> 跳轉：第十章
+
+[情況 2：無妙麗 (史萊哲林/獨行)]
+   [選項 A] 隨便喝一瓶。
+      -> 結果：[BAD END - 劇毒身亡] 機率性死亡。
    
-   [Hidden Option B] [Condition Check: Must have 【Potions Bonus】] Analyze the scent[cite: 6].
-      -> PLOT: You recall Snape's teaching and successfully find the anti-venom[cite: 6].
-      -> JUMP TO: Chapter 10 [cite: 6]
+   [隱藏選項 B] [條件判定：需擁有【魔藥學加成】] 分析氣味。
+      -> 劇情：你記起了石內卜的教導，成功找出解藥。
+      -> 跳轉：第十章
 
 ============================================================
 
-【CHAPTER 10: The Man with Two Faces】
-SCENE: Facing Quirrell and Voldemort[cite: 6].
+【第十章：最終決戰 (The Man with Two Faces)】
+場景：面對奎若與佛地魔。
 
-[Situation 1: Gryffindor (Canonical)] [cite: 6]
-   [Option A] "I will never join you!" (Resistance) [cite: 6]
-      -> RESULT: [TRUE END - The Start of a Legend (傳奇的開始)] Mother's love protects you; Gryffindor wins the House Cup[cite: 6].
-   [Option B] Hand over the Stone[cite: 6].
-      -> RESULT: [BAD END - Darkness Descends (黑暗降臨)] [cite: 6]
+[情況 1：葛來分多 (正史)]
+   [選項 A] 「我永遠不會加入你！」(抵抗)
+      -> 結果：[TRUE END - 傳奇的開始] 母親的愛保護了你，葛來分多贏得學院盃。
+   [選項 B] 交出石頭。
+      -> 結果：[BAD END - 黑暗降臨]
 
-[Situation 2: Slytherin (Ambition)] [cite: 6]
-   [Option A] "Teach me the Dark Arts, and I'll give you the Stone." (Joining) [cite: 6]
-      -> RESULT: [VILLAIN END - Apprentice of the Dark Lord (黑魔王的學徒)] You become the most powerful Death Eater in history[cite: 6].
-   [Option B] "You are too weak, I belong to no one!" (Betrayal) [cite: 6]
-      -> RESULT: [RIVAL END - New Dark Lord Rises (新魔王誕生)] You destroy Quirrell using the Stone's power, escape with the Stone, and become a third force[cite: 6].
+[情況 2：史萊哲林 (野心)]
+   [選項 A] 「教導我黑魔法，我就把石頭給你。」(加入)
+      -> 結果：[VILLAIN END - 黑魔王的學徒] 你成為了史上最強大的食死人。
+   [選項 B] 「你太虛弱了，我不屬於任何人！」(背叛)
+      -> 結果：[RIVAL END - 新魔王誕生] 你利用石頭的力量摧毀奎若，帶著石頭逃走，成為第三勢力。
 
-[Special Case: Has Skill 【Parseltongue】] [cite: 6]
-   [Hidden Option C] Use Parseltongue to command Quirrell: "Stop! Don't touch him!" [cite: 6]
-      -> PLOT: Voldemort's soul inside Quirrell becomes confused. You seize the chance to use the Disarming Charm[cite: 6].
-      -> RESULT: [SECRET END - Sly Victory (狡猾的勝利)] You win by wits, not brute force, becoming Hogwarts' smartest student[cite: 6].
+[特殊情況：需同時擁有【爬說嘴】+ 情報【黑魔王的弱點】]
+   [隱藏選項 C] 用蛇語命令奎若：「停下！別碰他！」
+      -> 劇情：利用第八章獲得的情報，你用蛇語干擾了佛地魔對宿主的控制。
+      -> 結果：[SECRET END - 狡猾的勝利] 你靠智慧而非蠻力獲勝，成為霍格華茲最聰明的學生。
 
 ============================================================
-END OF FILE
+文件結束
