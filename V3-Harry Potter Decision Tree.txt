@@ -1,0 +1,199 @@
+============================================================
+GAME: Harry Potter: Decisions of Destiny
+VERSION: 3.0 (Final Full Version - Includes Skills and Hidden Routes)
+NOTES:
+1. This script contains core variables: 【House】, 【Companions】, 【Skills】[cite: 1].
+2. Items with [Hidden Option] only appear when specific conditions are met[cite: 1].
+============================================================
+
+【CHAPTER 1: The Vanishing Glass】
+SCENE: Dudley shoves you aside and is pressed against the glass. The python is looking at you[cite: 1].
+
+[Option A] Stare at the glass angrily, imagining it vanishing[cite: 1].
+   -> RESULT: The glass vanishes, Dudley falls into the water[cite: 1].
+   -> STATE UPDATE: 【Magic Awakened】 [cite: 1]
+   -> JUMP TO: Chapter 2 [cite: 1]
+
+[Option B] Swallow your anger and walk away silently[cite: 1].
+   -> RESULT: [BAD END - Mundane Ending] You suppress your gift and spend your life in the cupboard under the stairs[cite: 1].
+
+[Option C] Try speaking to the snake in a hiss[cite: 1].
+   -> RESULT: The snake responds: "Brazil, that is my home." [cite: 1]
+   -> SKILL GAINED: 【Parseltongue (爬說嘴)】 [cite: 1]
+   -> JUMP TO: Chapter 2 [cite: 1]
+
+============================================================
+
+【CHAPTER 2: The Keeper of Keys】
+SCENE: Stormy night. Hagrid bursts in and hands you a crushed cake[cite: 2].
+
+[Option A] Eat the cake and ask about your background[cite: 2].
+   -> RESULT: You learn your parents were heroes killed by Voldemort[cite: 2].
+   -> JUMP TO: Chapter 3 [cite: 2]
+
+[Option B] Refuse to believe in magic[cite: 2].
+   -> RESULT: [BAD END - Missed Opportunity] Hagrid leaves, and you lose your entry qualification[cite: 2].
+
+============================================================
+
+【CHAPTER 3: The Hogwarts Express】
+SCENE: On the Hogwarts Express. Ron enters looking for a seat, followed by Malfoy's provocation[cite: 2].
+
+[Option A] Offer Ron a snack, ignore Malfoy[cite: 2].
+   -> RESULT: Become friends with Ron[cite: 2].
+   -> TENDENCY: 【Gryffindor ++】 [cite: 2]
+   -> JUMP TO: Chapter 4 [cite: 2]
+
+[Option B] Find Ron shabby, accept Malfoy's handshake[cite: 2].
+   -> RESULT: Ally with Malfoy; Ron is hurt and leaves[cite: 2].
+   -> TENDENCY: 【Slytherin ++】 [cite: 2]
+   -> JUMP TO: Chapter 4 [cite: 2]
+
+[Option C] Ignore everyone and read alone[cite: 2].
+   -> TENDENCY: 【Ravenclaw ++】 [cite: 2]
+   -> JUMP TO: Chapter 4 [cite: 2]
+
+============================================================
+
+【CHAPTER 4: The Sorting Hat】
+*** CORE DIVERGENCE: Determines later companions and routes *** [cite: 3]
+
+[Option A] "Not Slytherin!" (Courage) [cite: 3]
+   -> RESULT: Sorted into 【Gryffindor】[cite: 3].
+   -> COMPANIONS GAINED: Ron, Hermione (Unlock Required) [cite: 3]
+   -> ROUTE LOCKED: Canonical Hero Route [cite: 3]
+
+[Option B] "I want to be powerful, make me famous!" (Ambition) [cite: 3]
+   -> RESULT: Sorted into 【Slytherin】[cite: 3].
+   -> COMPANION GAINED: Malfoy (Usually no Hermione support on this route) [cite: 3]
+   -> ROUTE LOCKED: Ambition/Dark Route [cite: 3]
+
+[Option C] "I want to pursue knowledge." (Wisdom) [cite: 3]
+   -> RESULT: Sorted into 【Ravenclaw】[cite: 3].
+   -> ROUTE LOCKED: Solo Deduction Route [cite: 3]
+
+============================================================
+
+【CHAPTER 5: The Potions Master】
+SCENE: Snape's classroom roll call[cite: 3].
+
+[Option A] Answer truthfully, "I don't know." [cite: 3]
+   -> RESULT: Gryffindor loses points / Other Houses ignored[cite: 3].
+   -> JUMP TO: Chapter 6 [cite: 3]
+
+[Option B] Talk back: "Why don't you ask Hermione?" [cite: 3]
+   -> RESULT: Detention, miss a learning opportunity[cite: 3].
+   -> JUMP TO: Chapter 6 [cite: 3]
+
+[Option C] [Condition Check: Slytherin Only] Find Snape privately after class to show your talent[cite: 3].
+   -> PLOT: You demonstrate a desire for power; Snape gives you rare guidance[cite: 3, 4].
+   -> SKILL GAINED: 【Potions Bonus (魔藥學加成)】 [cite: 4]
+   -> JUMP TO: Chapter 6 [cite: 4]
+
+============================================================
+
+【CHAPTER 6: The Midnight Duel】
+SCENE: Accidentally enter the forbidden third-floor corridor, facing a locked door[cite: 4].
+
+[Option A] Use "Alohomora" to unlock it[cite: 4].
+   -> RESULT: Discover the Three-Headed Dog[cite: 4].
+   -> JUMP TO: Chapter 7 [cite: 4]
+
+[Option B] Surrender or fail to escape[cite: 4].
+   -> RESULT: [BAD END - Expelled] [cite: 4]
+
+============================================================
+
+【CHAPTER 7: The Troll】
+*** PLOT DIVERGENCE POINT *** [cite: 4]
+
+[Situation 1: Gryffindor / Ravenclaw Route] [cite: 4]
+   [Option A] Rush to save Hermione, stick the wand up its nose! [cite: 4]
+      -> RESULT: 【Golden Trio Bond (鐵三角羈絆)】 formed. Hermione joins the party[cite: 4].
+      -> JUMP TO: Chapter 8 [cite: 4]
+   [Option B] Run away to find a teacher[cite: 4].
+      -> RESULT: [BAD END - Broken Friendship] Hermione severely injured and leaves school; later challenges become extremely difficult[cite: 4].
+
+[Situation 2: Slytherin Route] [cite: 4]
+   [Option A] Follow Malfoy: "Leave the Mudblood, let's track Snape." [cite: 3, 4]
+      -> RESULT: Witness Snape's leg wound. Hermione leaves school; you become a cold loner[cite: 4, 5].
+      -> STATE UPDATE: 【No Hermione Support (無妙麗支援)】 [cite: 5]
+      -> JUMP TO: Chapter 8 [cite: 5]
+   [Option B] Disobey Malfoy's advice and go save Hermione[cite: 5].
+      -> RESULT: Rescued her but is ostracized by Slytherin. Hermione remains suspicious of you[cite: 5].
+      -> JUMP TO: Chapter 8 [cite: 5]
+
+============================================================
+
+【CHAPTER 8: The Forbidden Forest】
+SCENE: Encounter a dark figure drinking blood[cite: 5].
+
+[Option A] Freeze and wait for rescue[cite: 5].
+   -> RESULT: Rescued by the centaur Firenze[cite: 5].
+   -> JUMP TO: Chapter 9 [cite: 5]
+
+[Hidden Option B] [Condition Check: Must have 【Parseltongue】] Listen closely to the dark figure's whispers[cite: 5].
+   -> PLOT: You understand Parseltongue, realizing it is Voldemort and that he is extremely weak[cite: 5].
+   -> INFORMATION GAINED: 【The Dark Lord's Weakness (黑魔王的弱點)】 [cite: 5]
+   -> JUMP TO: Chapter 9 [cite: 5]
+
+[Option C] Attack or try to flee[cite: 5].
+   -> RESULT: [BAD END - Death] [cite: 5]
+
+============================================================
+
+【CHAPTER 9 Part 1: Wizard's Chess】 [cite: 5]
+
+[Situation 1: With Companion "Ron"] [cite: 5]
+   [Option A] Agree to Ron's sacrifice[cite: 5].
+      -> RESULT: Ron falls; you win tearfully[cite: 5].
+      -> JUMP TO: Chapter 9 Part 2 [cite: 5]
+
+[Situation 2: Without Ron (Slytherin/Solo)] [cite: 5]
+   [Option A] Play the game yourself, sacrifice pieces[cite: 5].
+      -> CHECK: If 【Intellect (智力)】 is High (Ravenclaw/Slytherin) -> Win[cite: 5].
+      -> CHECK: If 【Intellect (智力)】 is Low -> [BAD END - Defeated in Chess (棋局敗北)][cite: 5].
+   [Option B] Cheat[cite: 5].
+      -> RESULT: [BAD END - Killed] [cite: 5]
+
+============================================================
+
+【CHAPTER 9 Part 2: The Potions Fire】
+SCENE: Black fire blocking the way, seven potions on the table[cite: 5].
+
+[Situation 1: With Companion "Hermione"] [cite: 5]
+   -> PLOT: Hermione instantly solves the puzzle, pointing to the correct bottle[cite: 6].
+   -> JUMP TO: Chapter 10 [cite: 6]
+
+[Situation 2: Without Hermione (Slytherin/Solo)] [cite: 6]
+   [Option A] Drink a random bottle[cite: 6].
+      -> RESULT: [BAD END - Death by Poison (劇毒身亡)] Probabilistic death[cite: 6].
+   
+   [Hidden Option B] [Condition Check: Must have 【Potions Bonus】] Analyze the scent[cite: 6].
+      -> PLOT: You recall Snape's teaching and successfully find the anti-venom[cite: 6].
+      -> JUMP TO: Chapter 10 [cite: 6]
+
+============================================================
+
+【CHAPTER 10: The Man with Two Faces】
+SCENE: Facing Quirrell and Voldemort[cite: 6].
+
+[Situation 1: Gryffindor (Canonical)] [cite: 6]
+   [Option A] "I will never join you!" (Resistance) [cite: 6]
+      -> RESULT: [TRUE END - The Start of a Legend (傳奇的開始)] Mother's love protects you; Gryffindor wins the House Cup[cite: 6].
+   [Option B] Hand over the Stone[cite: 6].
+      -> RESULT: [BAD END - Darkness Descends (黑暗降臨)] [cite: 6]
+
+[Situation 2: Slytherin (Ambition)] [cite: 6]
+   [Option A] "Teach me the Dark Arts, and I'll give you the Stone." (Joining) [cite: 6]
+      -> RESULT: [VILLAIN END - Apprentice of the Dark Lord (黑魔王的學徒)] You become the most powerful Death Eater in history[cite: 6].
+   [Option B] "You are too weak, I belong to no one!" (Betrayal) [cite: 6]
+      -> RESULT: [RIVAL END - New Dark Lord Rises (新魔王誕生)] You destroy Quirrell using the Stone's power, escape with the Stone, and become a third force[cite: 6].
+
+[Special Case: Has Skill 【Parseltongue】] [cite: 6]
+   [Hidden Option C] Use Parseltongue to command Quirrell: "Stop! Don't touch him!" [cite: 6]
+      -> PLOT: Voldemort's soul inside Quirrell becomes confused. You seize the chance to use the Disarming Charm[cite: 6].
+      -> RESULT: [SECRET END - Sly Victory (狡猾的勝利)] You win by wits, not brute force, becoming Hogwarts' smartest student[cite: 6].
+
+============================================================
+END OF FILE
