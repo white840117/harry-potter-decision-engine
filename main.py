@@ -20,6 +20,7 @@ def create_initial_state():
         "has_dark_intel": False,       # 是否掌握黑魔王情報
         "has_ron": False,              # 是否與 Ron 同行
         "has_hermione": False,         # 是否與 Hermione 同行
+        "has_malfoy": False,           # 是否與 Malfoy 結盟
     }
 
 
