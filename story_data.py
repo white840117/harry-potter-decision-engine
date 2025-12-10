@@ -401,7 +401,7 @@ def build_story():
                            "and the world is plunged into darkness.",
                 "next_id": None,
                 "effect": None,
-                "condition": "is_gryffindor",
+                "condition": "is_gryffindor_or_ravenclaw",
             },
             {
                 "text": "[Slytherin Route] [Choice A] 'Teach me Dark Magic and the Stone is yours.' (Join)",

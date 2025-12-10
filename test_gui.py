@@ -206,7 +206,7 @@ def get_result_bg(node_id: str, choice_index: int) -> str | None:
 
         # CH4 三個選項 A/B/C
         ("CH4", 0): "Gif/CH4-A.gif",
-        ("CH4", 1): "Gif/CH4—B.gif",
+        ("CH4", 1): "Gif/CH4-B.gif",#图没跳 sovled
         ("CH4", 2): "Gif/CH4-C.gif",
 
         # CH5 三個選項 A/B/C（C 只有 Slytherin 看得到）
@@ -219,10 +219,10 @@ def get_result_bg(node_id: str, choice_index: int) -> str | None:
         ("CH6", 1): "Gif/CH6-B.gif",
 
         # CH7 四個選項 A/B/C/D（依不同學院顯示）
-        ("CH7", 0): "Gif/CH7-A.gif",
-        ("CH7", 1): "Gif/CH7-B.gif",
-        ("CH7", 2): "Gif/CH7-C.gif",
-        ("CH7", 3): "Gif/CH7-D.gif",
+        ("CH7", 0): "Gif/CH7-1A.gif", #图没对上-sovled
+        ("CH7", 1): "Gif/CH7-1B.gif",
+        ("CH7", 2): "Gif/CH7-2A.gif",#需添加
+        ("CH7", 3): "Gif/CH7-2B.gif",
 
         # CH8 兩個選項 A/B（B 需要爬說嘴）
         ("CH8", 0): "Gif/CH8-A.gif",
