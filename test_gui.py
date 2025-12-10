@@ -8,7 +8,7 @@ WIDTH, HEIGHT = 1200, 675
 
 # ------------ 初始化 Turtle 畫面與全域物件 ------------
 wn = turtle.Screen()
-wn.title("哈利波特：命運的抉擇 V3.2")
+wn.title("Harry Potter: The Choice of Destiny V3.2")
 wn.bgcolor("#2b2b2b")
 wn.setup(width=WIDTH, height=HEIGHT)
 wn.tracer(0)
@@ -44,15 +44,15 @@ def build_status_text():
 
     chapter = current_node.get("id", "?")
 
-    house = state.get("house") or "未分院"
+    house = state.get("house") or "Not assigned"
     intelligence = state.get("intelligence") or "Normal"
 
     skills = []
     if state.get("has_parseltongue"):
-        skills.append("爬說嘴")
+        skills.append("Parseltongue")
     if state.get("has_potion_bonus"):
-        skills.append("魔藥加成")
-    skills_text = ",".join(skills) if skills else "無"
+        skills.append("Potion Bonus")
+    skills_text = ",".join(skills) if skills else "None"
 
     friends = []
     if state.get("has_ron"):
@@ -61,12 +61,12 @@ def build_status_text():
         friends.append("Hermione")
     if state.get("has_malfoy"):
         friends.append("Malfoy")
-    friends_text = ",".join(friends) if friends else "無"
+    friends_text = ",".join(friends) if friends else "None"
 
-    intel_text = "Dark Secrets" if state.get("has_dark_intel") else "無"
+    intel_text = "Dark Secrets" if state.get("has_dark_intel") else "None"
 
     return (
-        f"章節: {chapter} | 學院: {house} | 智力: {intelligence} | 技能: {skills_text} | 朋友: {friends_text} | 情報: {intel_text}"
+        f"Chapter: {chapter} | House: {house} | Intelligence: {intelligence} | Skill: {skills_text} | Friend: {friends_text} | Info: {intel_text}"
     )
 
 
@@ -84,21 +84,22 @@ def set_background(image_file):
 
 
 def draw_text(text, x, y, size=14, color="white", align="left", bg_color=None):
-    """ 繪製文字，可選背景色以提高可讀性 """
+    """繪製文字；若有 bg_color，畫較窄且較矮的深色背景，減少遮擋圖片。"""
     if bg_color:
-        pen.goto(x - 10, y + 20)
+        # 縮小背景區域，讓更多背景圖露出
+        pen.goto(x - 5, y + 15)
         pen.color(bg_color)
         pen.begin_fill()
         for _ in range(2):
-            pen.forward(620)
+            pen.forward(500)  # 原本 620 -> 500
             pen.right(90)
-            pen.forward(100)
+            pen.forward(70)   # 原本 100 -> 70
             pen.right(90)
         pen.end_fill()
 
     pen.goto(x, y)
     pen.color(color)
-    limit = 70
+    limit = 100
     lines = text.split('\n')
     final_lines = []
     for line in lines:
@@ -169,13 +170,13 @@ def get_background_for_node(node):
         "CH2": "Gif/CH2.gif",
         "CH3": "Gif/CH3.gif",
         "CH4": "Gif/CH4.gif",
-        # "CH5": "Gif/CH5.gif",
-        # "CH6": "Gif/CH6.gif",
-        # "CH7": "Gif/CH7.gif",
-        # "CH8": "Gif/CH8.gif",
-        # "CH9_1": "Gif/CH9_1.gif",
-        # "CH9_2": "Gif/CH9_2.gif",
-        # "CH10": "Gif/CH10.gif",
+        "CH5": "Gif/CH5.gif",
+        "CH6": "Gif/CH6.gif",
+        "CH7": "Gif/CH7.gif",
+        "CH8": "Gif/CH8.gif",
+        "CH9_1": "Gif/CH9_1.gif",
+        "CH9_2": "Gif/CH9_2.gif",
+        "CH10": "Gif/CH10.gif",
     }
 
     return chapter_bg_map.get(node_id)
@@ -205,24 +206,24 @@ def get_result_bg(node_id: str, choice_index: int) -> str | None:
 
         # CH4 三個選項 A/B/C
         ("CH4", 0): "Gif/CH4-A.gif",
-        ("CH4", 1): "Gif/CH4_B.gif",
-        ("CH4", 2): "Gif/CH4_C.gif",
+        ("CH4", 1): "Gif/CH4—B.gif",
+        ("CH4", 2): "Gif/CH4-C.gif",
 
         # CH5 三個選項 A/B/C（C 只有 Slytherin 看得到）
-        ("CH5", 0): "Gif/CH5_A.gif",
-        ("CH5", 1): "Gif/CH5_B.gif",
-        ("CH5", 2): "Gif/CH5_C.gif",
+        ("CH5", 0): "Gif/CH5-A.gif",
+        ("CH5", 1): "Gif/CH5-B.gif",
+        ("CH5", 2): "Gif/CH5-C.gif",
 
         # CH6 三個選項 A/B/C
-        ("CH6", 0): "Gif/CH6_A.gif",
-        ("CH6", 1): "Gif/CH6_B.gif",
-        ("CH6", 2): "Gif/CH6_C.gif",
+        ("CH6", 0): "Gif/CH6-A.gif",
+        ("CH6", 1): "Gif/CH6-B.gif",
+        ("CH6", 2): "Gif/CH6-C.gif",
 
         # CH7 四個選項 A/B/C/D（依不同學院顯示）
-        ("CH7", 0): "Gif/CH7_A.gif",
-        ("CH7", 1): "Gif/CH7_B.gif",
-        ("CH7", 2): "Gif/CH7_C.gif",
-        ("CH7", 3): "Gif/CH7_D.gif",
+        ("CH7", 0): "Gif/CH7-A.gif",
+        ("CH7", 1): "Gif/CH7-B.gif",
+        ("CH7", 2): "Gif/CH7-C.gif",
+        ("CH7", 3): "Gif/CH7-D.gif",
 
         # CH8 兩個選項 A/B（B 需要爬說嘴）
         ("CH8", 0): "Gif/CH8_A.gif",
@@ -252,12 +253,15 @@ def update_screen():
     bg_image = get_background_for_node(current_node)
     set_background(bg_image)
 
+    # 統一左邊界座標，讓狀態列、劇情、選項對齊
+    left_x = -300
+
     # 1. 狀態列
     status = build_status_text()
-    draw_text(status, -300, 260, size=10, color="yellow", bg_color="#2b2b2b")
+    draw_text(status, left_x, 260, size=10, color="yellow", bg_color="#111111")
 
     # 2. 劇情文字
-    draw_text(current_node["text"], -280, 210, size=15, color="white", bg_color="#2b2b2b")
+    draw_text(current_node["text"], left_x, 210, size=15, color="white", bg_color="#111111")
 
     # 3. 選項按鈕（目前不做條件過濾，直接顯示所有 choices）
     choices = [c for c in current_node.get("choices", []) if is_choice_visible(c)]
@@ -315,14 +319,17 @@ def on_click(x, y):
             result_bg = get_result_bg(current_node.get("id"), choice_index)
             set_background(result_bg)
 
+            # 統一 result 畫面的左邊界
+            left_x = -300
+
             # 顯示這個選項的 result（如果有），否則提示點擊繼續
             if "result" in choice and choice["result"]:
-                draw_text(choice["result"], -280, 100, size=15, color="white", bg_color="#2b2b2b")
+                draw_text(choice["result"], left_x, 100, size=15, color="white", bg_color="#111111")
             else:
-                draw_text("(沒有額外結果敘述) 點擊畫面繼續...", -250, 0, size=14, color="white", bg_color="#2b2b2b")
+                draw_text("(No extra result text) Click to continue...", left_x, 0, size=14, color="white", bg_color="#111111")
 
             # 提示
-            draw_text("(點擊任意位置繼續)", -200, -150, size=12, color="yellow", bg_color="#2b2b2b")
+            draw_text("(Click to continue)", left_x, -150, size=12, color="yellow", bg_color="#111111")
             wn.update()
             return
 

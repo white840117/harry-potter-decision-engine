@@ -67,148 +67,149 @@ def build_story():
     """返回 (nodes, start_id)。nodes 里面存所有章节。"""
     nodes = {}
 
-    # 第一章：爬蟲館的意外 (The Vanishing Glass)
+    # 第一章：爬蟲館的意外 (The Vanishing Glass) – now in English
     nodes["CH1"] = {
         "id": "CH1",
         "text": (
-            "【第一章：爬蟲館的意外 (The Vanishing Glass)】\n"
-            "場景：達力把你推開，趴在玻璃上。蟒蛇正看著你。"
+            "[Chapter 1: The Vanishing Glass] \n"
+            "Scene: Dudley shoves you aside and presses his face against the glass. "
+            "Inside the enclosure, a large snake quietly watches you."
         ),
         "choices": [
             {
-                # 憤怒盯玻璃 -> 魔力覺醒 -> 跳轉第二章
-                "text": "[選項 A] 憤怒地盯著玻璃，想像它消失。",
-                "result": "玻璃消失，達力落水。\n你的魔力被喚醒：【魔力覺醒】。",
+                # Get angry at the glass -> magic awakens -> go to Chapter 2
+                "text": "[Choice A] Glare at the glass, imagining it vanishing.",
+                "result": "The glass suddenly disappears and Dudley falls into the water.\n"
+                           "Your hidden magic awakens: [Magic Awakened].",
                 "next_id": "CH2",
                 "effect": effect_awaken_magic,
             },
             {
-                # BAD END：平凡結局，遊戲在這裡結束
-                "text": (
-                    "[選項 B] 忍氣吞聲，默默走開。"
-                ),
-                "result": "你壓抑了天賦，一生都在樓梯下的儲藏室度過。",
+                # BAD END: a completely ordinary life, game ends here
+                "text": "[Choice B] Swallow your anger and quietly walk away.",
+                "result": "You suppress your gift and live an ordinary life under the stairs.",
                 "next_id": None,   # 沒有下一章，結局
                 "effect": None,
             },
             {
-                # 爬說嘴 -> 技能 Parseltongue -> 跳轉第二章
-                "text": "[選項 C] 試著用嘶嘶聲跟蛇說話。",
-                "result": "蛇回應：「巴西，那是我的故鄉。」\n你獲得技能：【爬說嘴 (Parseltongue)】。",
+                # Parseltongue -> gain skill Parseltongue -> go to Chapter 2
+                "text": "[Choice C] Hiss softly and try talking to the snake.",
+                "result": "The snake responds: 'Brazil… that’s my home.'\n"
+                           "You gain a rare skill: [Parseltongue].",
                 "next_id": "CH2",
                 "effect": effect_gain_parseltongue,
             },
         ],
     }
 
-    # 第二章：海格與信 (The Keeper of Keys)
+    # 第二章：海格與信 (The Keeper of Keys) – now in English
     nodes["CH2"] = {
         "id": "CH2",
         "text": (
-            "【第二章：海格與信 (The Keeper of Keys)】\n"
-            "場景：暴風雨夜，海格撞門而入，遞給你一塊壓扁的蛋糕。"
+            "[Chapter 2: The Keeper of Keys] \n"
+            "Scene: In the middle of a stormy night, Hagrid bursts through the door "
+            "and hands you a slightly squashed birthday cake."
         ),
         "choices": [
             {
-                # 正常通往第三章
-                "text": "[選項 A] 吃蛋糕，詢問身世。",
-                "result": "你得知父母是被佛地魔殺害的英雄。",
+                # Normal route to Chapter 3
+                "text": "[Choice A] Eat the cake and ask about your past.",
+                "result": "You learn that your parents were heroes, murdered by Voldemort.",
                 "next_id": "CH3",   # 按劇情：跳轉第三章
                 "effect": None,
             },
             {
-                # BAD END：錯失良機
-                "text": (
-                    "[選項 B] 拒絕相信魔法。"
-                ),
-                "result": "海格離開，你失去了入學資格。",
+                # BAD END: miss the opportunity
+                "text": "[Choice B] Refuse to believe in magic.",
+                "result": "Hagrid leaves in disappointment, and you lose your chance to attend Hogwarts.",
                 "next_id": None,
                 "effect": None,
             },
         ],
     }
 
-    # 第三章：火車上的社交 (The Hogwarts Express)
+    # 第三章：火車上的社交 (The Hogwarts Express) – now in English
     nodes["CH3"] = {
         "id": "CH3",
         "text": (
-            "【第三章：火車上的社交 (The Hogwarts Express)】\n"
-            "場景：霍格華茲特快車上。榮恩進來找座位，隨後馬份出現挑釁。"
+            "[Chapter 3: The Hogwarts Express] \n"
+            "Scene: On the Hogwarts Express. Ron enters the compartment looking for a seat, "
+            "and soon afterward Malfoy appears, trying to provoke you."
         ),
         "choices": [
             {
-                "text": "[選項 A] 請榮恩吃零食，無視馬份。",
-                "result": "你與榮恩成為好友。",
+                "text": "[Choice A] Share your sweets with Ron and ignore Malfoy.",
+                "result": "You and Ron quickly become good friends.",
                 "next_id": "CH4",
                 "effect": effect_gain_ron,
             },
             {
-                "text": "[選項 B] 覺得榮恩寒酸，接受馬份的握手。",
-                "result": "你與馬份結盟，榮恩受傷離開。",
+                "text": "[Choice B] Look down on Ron and accept Malfoy’s handshake.",
+                "result": "You side with Malfoy instead; Ron leaves, hurt and disappointed.",
                 "next_id": "CH4",
                 "effect": effect_gain_malfoy,
             },
             {
-                "text": "[選項 C] 誰都不理，獨自看書。",
-                "result": "你選擇獨來獨往，成為安靜的觀察者。",
+                "text": "[Choice C] Ignore everyone and quietly read your book alone.",
+                "result": "You choose solitude and become a quiet observer of others.",
                 "next_id": "CH4",
                 "effect": None,
             },
         ],
     }
 
-    # 第四章：分類帽的決斷 (The Sorting Hat)
+    # 第四章：分類帽的決斷 (The Sorting Hat) – now in English
     nodes["CH4"] = {
         "id": "CH4",
         "text": (
-            "【第四章：分類帽的決斷 (The Sorting Hat)】\n"
-            "分類帽被戴在你頭上，正在低語評估你的內心。"
+            "[Chapter 4: The Sorting Hat] \n"
+            "The Sorting Hat is placed on your head, whispering as it peers into your mind."
         ),
         "choices": [
             {
-                "text": "[選項 A] 『不要史萊哲林！』(勇氣)",
-                "result": "你被分入【葛來分多】。【智力 = 普通】。",
+                "text": "[Choice A] 'Not Slytherin… please not Slytherin!' (Courage)",
+                "result": "You are sorted into [Gryffindor]. [Intelligence = Normal].",
                 "next_id": "CH5",
                 "effect": effect_set_gryffindor,
             },
             {
-                "text": "[選項 B] 『我要變得強大，讓我成名！』(野心)",
-                "result": "你被分入【史萊哲林】。【智力 = 高】。",
+                "text": "[Choice B] 'I want power and fame – make me strong.' (Ambition)",
+                "result": "You are sorted into [Slytherin]. [Intelligence = High].",
                 "next_id": "CH5",
                 "effect": effect_set_slytherin,
             },
             {
-                "text": "[選項 C] 『我想追求智慧。』(智慧)",
-                "result": "你被分入【雷文克勞】。【智力 = 高】。",
+                "text": "[Choice C] 'I value wisdom above all.' (Wisdom)",
+                "result": "You are sorted into [Ravenclaw]. [Intelligence = High].",
                 "next_id": "CH5",
                 "effect": effect_set_ravenclaw,
             },
         ],
     }
 
-    # 第五章：魔藥學的刁難 (The Potions Master)
+    # 第五章：魔藥學的刁難 (The Potions Master) – now in English
     nodes["CH5"] = {
         "id": "CH5",
         "text": (
-            "【第五章：魔藥學的刁難 (The Potions Master)】\n"
-            "場景：石內卜課堂點名，他故意為難你。"
+            "[Chapter 5: The Potions Master] \n"
+            "Scene: In Snape’s potions class, he calls your name and clearly picks on you."
         ),
         "choices": [
             {
-                "text": "[選項 A] 老實回答不知道。",
-                "result": "葛來分多被扣分，其他學院學生則默默看著你。",
+                "text": "[Choice A] Honestly admit you don’t know the answer.",
+                "result": "Gryffindor loses points, and students from other houses simply stare at you.",
                 "next_id": "CH6",
                 "effect": None,
             },
             {
-                "text": "[選項 B] 頂嘴：『為什麼不問妙麗？』",
-                "result": "你被關禁閉，錯失了一次好好學習的機會。",
+                "text": "[Choice B] Talk back: 'Why don’t you ask Hermione instead?'",
+                "result": "You are given detention and miss a chance to learn properly.",
                 "next_id": "CH6",
                 "effect": None,
             },
             {
-                "text": "[選項 C] 課後私下找石內卜展現天賦。(條件：史萊哲林)",
-                "result": "你展現了對力量的渴望，石內卜破例指導你一點魔藥技巧。",
+                "text": "[Choice C] Speak to Snape after class and demonstrate your talent. (Slytherin only)",
+                "result": "Impressed by your ambition, Snape secretly teaches you advanced potion skills.",
                 "next_id": "CH6",
                 "effect": effect_gain_potion_bonus,
                 "condition": "is_slytherin",
@@ -216,61 +217,66 @@ def build_story():
         ],
     }
 
-    # 第六章：午夜決鬥 (The Midnight Duel)
+    # 第六章：午夜決鬥 (The Midnight Duel) – now in English
     nodes["CH6"] = {
         "id": "CH6",
         "text": (
-            "【第六章：午夜決鬥 (The Midnight Duel)】\n"
-            "場景：你們誤入三樓禁區，正面對一扇鎖住的門。"
+            "[Chapter 6: The Midnight Duel] \n"
+            "Scene: You and your friends have accidentally wandered into the third-floor "
+            "forbidden corridor and now stand before a locked door."
         ),
         "choices": [
             {
-                "text": "[選項 A] 使用『阿羅哈美拉』開鎖。",
-                "result": "門打開了，你們發現了鎮守密室的三頭犬。",
+                "text": "[Choice A] Use 'Alohomora' to unlock the door.",
+                "result": "The door swings open, revealing a massive three-headed dog guarding a trapdoor.",
                 "next_id": "CH7",
                 "effect": None,
             },
             {
-                "text": "[選項 B] 投降或逃跑失敗。",
-                "result": "你被學校發現並遭到處分：[BAD END - 退學]。",
+                "text": "[Choice B] Panic, surrender, or try to flee.",
+                "result": "You are caught by the school and expelled. [BAD END - Expelled].",
                 "next_id": None,
                 "effect": None,
             },
         ],
     }
 
-    # 第七章：萬聖節巨怪 (The Troll)
+    # 第七章：萬聖節巨怪 (The Troll) – now in English
     nodes["CH7"] = {
         "id": "CH7",
         "text": (
-            "【第七章：萬聖節巨怪 (The Troll)】\n"
-            "巨怪闖入城堡，妙麗還獨自在女廁裡。你必須做出選擇。"
+            "[Chapter 7: The Troll] \n"
+            "A troll has broken into the castle, and Hermione is still alone in the girls’ bathroom. "
+            "You have to decide what to do."
         ),
         "choices": [
             {
-                "text": "[情況 1：葛來分多 / 雷文克勞] [選項 A] 衝去救妙麗，插鼻孔！",
-                "result": "你與榮恩合力打倒巨怪，【鐵三角羈絆】結成，妙麗加入隊伍。",
+                "text": "[Case 1: Gryffindor / Ravenclaw] [Choice A] Rush to save Hermione and attack the troll!",
+                "result": "You and Ron defeat the troll together. The 'Golden Trio' bond is formed, "
+                           "and Hermione joins your party.",
                 "next_id": "CH8",
                 "effect": effect_gain_hermione,
                 "condition": "is_gryffindor_or_ravenclaw",
             },
             {
-                "text": "[情況 1：葛來分多 / 雷文克勞] [選項 B] 逃跑找老師。",
-                "result": "老師趕到時為時已晚，[BAD END - 友誼破裂] 妙麗重傷退學。",
+                "text": "[Case 1: Gryffindor / Ravenclaw] [Choice B] Run away to find a teacher.",
+                "result": "By the time help arrives, it’s too late. Hermione is badly injured and leaves school. "
+                           "[BAD END - Friendship Broken].",
                 "next_id": None,
                 "effect": None,
                 "condition": "is_gryffindor_or_ravenclaw",
             },
             {
-                "text": "[情況 2：史萊哲林] [選項 A] 聽馬份的話，去跟蹤石內卜。",
-                "result": "你目擊石內卜腿上的傷口，妙麗退學，你成為冷酷的獨行俠。",
+                "text": "[Case 2: Slytherin] [Choice A] Follow Malfoy’s suggestion and spy on Snape instead.",
+                "result": "You witness the wound on Snape’s leg, but Hermione later leaves school. "
+                           "You become a cold lone wolf.",
                 "next_id": "CH8",
                 "effect": None,
                 "condition": "is_slytherin",
             },
             {
-                "text": "[情況 2：史萊哲林] [選項 B] 違反馬份建議，去救妙麗。",
-                "result": "你救下妙麗但被史萊哲林排擠，妙麗對你仍抱持懷疑。",
+                "text": "[Case 2: Slytherin] [Choice B] Disobey Malfoy and go rescue Hermione instead.",
+                "result": "You save Hermione, but Slytherins ostracize you. Hermione still isn’t sure she can trust you.",
                 "next_id": "CH8",
                 "effect": effect_gain_hermione,
                 "condition": "is_slytherin",
@@ -278,61 +284,62 @@ def build_story():
         ],
     }
 
-    # 第八章：禁忌森林 (The Forbidden Forest)
+    # 第八章：禁忌森林 (The Forbidden Forest) – now in English
     nodes["CH8"] = {
         "id": "CH8",
         "text": (
-            "【第八章：禁忌森林 (The Forbidden Forest)】\n"
-            "你在禁忌森林中遇見一個黑影，正喝著獨角獸的血。"
+            "[Chapter 8: The Forbidden Forest] \n"
+            "You enter the Forbidden Forest and encounter a dark figure drinking unicorn blood."
         ),
         "choices": [
             {
-                "text": "[選項 A] 僵在原地等待救援。",
-                "result": "人馬費倫澤及時出現，將你救走並暗示黑魔王正在復甦。",
+                "text": "[Choice A] Freeze in place and wait for help.",
+                "result": "The centaur Firenze arrives just in time to save you and hints that Voldemort is returning.",
                 "next_id": "CH9_1",
                 "effect": None,
             },
             {
-                "text": "[隱藏選項 B] (需爬說嘴) 仔細聆聽黑影的低語。",
-                "result": "你聽懂蛇語，得知那是極度虛弱的佛地魔，獲得【黑魔王的弱點】情報。",
+                "text": "[Hidden Choice B] (Requires Parseltongue) Listen carefully to the dark figure’s whispers.",
+                "result": "You understand the snake-like hissing and realize it is a weakened Voldemort. "
+                           "You obtain [Intel: Voldemort’s Weakness].",
                 "next_id": "CH9_1",
                 "effect": effect_gain_dark_intel,
                 "condition": "has_parseltongue",
             },
             {
-                "text": "[選項 C] 攻擊或轉身逃跑。",
-                "result": "你正面與黑影衝突，[BAD END - 死亡]。",
+                "text": "[Choice C] Attack the figure or turn and run blindly.",
+                "result": "You confront the dark figure head-on and are killed. [BAD END - Death].",
                 "next_id": None,
                 "effect": None,
             },
         ],
     }
 
-    # 第九章 Part 1：巫師棋 (Wizard's Chess)
+    # 第九章 Part 1：巫師棋 (Wizard's Chess) – now in English
     nodes["CH9_1"] = {
         "id": "CH9_1",
         "text": (
-            "【第九章 Part 1：巫師棋 (Wizard's Chess)】\n"
-            "你來到巨大的巫師棋盤前，必須贏下這場棋局。"
+            "[Chapter 9 Part 1: Wizard’s Chess] \n"
+            "You arrive at a gigantic wizard’s chessboard and must win the game to advance."
         ),
         "choices": [
             {
-                "text": "[情況 1：有榮恩] [選項 A] 同意榮恩犧牲。",
-                "result": "榮恩倒下，你含淚繼續前進，棋局獲勝。",
+                "text": "[Case 1: With Ron] [Choice A] Accept Ron’s plan to sacrifice himself.",
+                "result": "Ron is knocked out as a chess piece, and you move on in tears but victorious.",
                 "next_id": "CH9_2",
                 "effect": None,
                 "condition": "has_ron",
             },
             {
-                "text": "[情況 2：無榮恩] [選項 A] 自己下棋，犧牲棋子。",
-                "result": "若【智力 = 高】你勉強獲勝；若普通則在激戰中敗北。",
+                "text": "[Case 2: Without Ron] [Choice A] Play the game yourself, sacrificing pieces.",
+                "result": "If [Intelligence = High], you barely manage to win; if not, you lose the battle.",
                 "next_id": "CH9_2",  # 之後可在 main 中根據智力判定是否 BAD END
                 "effect": None,
                 "condition": "no_ron",
             },
             {
-                "text": "[情況 2：無榮恩] [選項 B] 嘗試作弊。",
-                "result": "你破壞規則，[BAD END - 被殺]：棋子群起攻擊你。",
+                "text": "[Case 2: Without Ron] [Choice B] Try to cheat.",
+                "result": "You break the rules, and the enchanted pieces turn on you. [BAD END - Crushed].",
                 "next_id": None,
                 "effect": None,
                 "condition": "no_ron",
@@ -340,31 +347,31 @@ def build_story():
         ],
     }
 
-    # 第九章 Part 2：火焰與魔藥 (The Potions Fire)
+    # 第九章 Part 2：火焰與魔藥 (The Potions Fire) – now in English
     nodes["CH9_2"] = {
         "id": "CH9_2",
         "text": (
-            "【第九章 Part 2：火焰與魔藥 (The Potions Fire)】\n"
-            "黑色火焰擋住去路，桌上擺著七瓶魔藥。"
+            "[Chapter 9 Part 2: The Potions Fire] \n"
+            "Black flames block your path, and seven bottles of potion sit on a table before you."
         ),
         "choices": [
             {
-                "text": "[情況 1：有妙麗] 妙麗冷靜推理，指出正確的瓶子。",
-                "result": "在妙麗的幫助下，你順利穿過火焰。",
+                "text": "[Case 1: With Hermione] Hermione calmly reasons through the riddle and points out the correct bottle.",
+                "result": "With Hermione’s help, you safely walk through the black flames.",
                 "next_id": "CH10",
                 "effect": None,
                 "condition": "has_hermione",
             },
             {
-                "text": "[情況 2：無妙麗] [選項 A] 隨便喝一瓶。",
-                "result": "你賭上性命，[BAD END - 劇毒身亡]。",
+                "text": "[Case 2: Without Hermione] [Choice A] Pick a random bottle and drink it.",
+                "result": "You gamble with your life and lose. [BAD END - Poisoned].",
                 "next_id": None,
                 "effect": None,
                 "condition": "no_hermione",
             },
             {
-                "text": "[情況 2：無妙麗] [隱藏選項 B] (需魔藥學加成) 分析氣味。",
-                "result": "你回想起石內卜的教導，成功找出解藥。",
+                "text": "[Case 2: Without Hermione] [Hidden Choice B] (Requires Potions Bonus) Analyze the smell carefully.",
+                "result": "You recall Snape’s lessons and manage to identify the antidote.",
                 "next_id": "CH10",
                 "effect": None,
                 "condition": "no_hermione_and_potion_bonus",
@@ -372,45 +379,48 @@ def build_story():
         ],
     }
 
-    # 第十章：最終決戰 (The Man with Two Faces)
+    # 第十章：最終決戰 (The Man with Two Faces) – now in English
     nodes["CH10"] = {
         "id": "CH10",
         "text": (
-            "【第十章：最終決戰 (The Man with Two Faces)】\n"
-            "你面對的是奎若與佛地魔的雙重威脅，命運即將定型。"
+            "[Chapter 10: The Man with Two Faces] \n"
+            "You now face the combined threat of Quirrell and Voldemort. Your fate is about to be decided."
         ),
         "choices": [
             {
-                "text": "[葛來分多路線] [選項 A] 『我永遠不會加入你！』(抵抗)",
-                "result": "[TRUE END - 傳奇的開始] 母親的愛保護了你，葛來分多贏得學院盃。",
+                "text": "[Gryffindor Route] [Choice A] 'I will never join you!' (Defiance)",
+                "result": "[TRUE END - The Legend Begins] Your mother’s love protects you, "
+                           "and Gryffindor wins the House Cup.",
                 "next_id": None,
                 "effect": None,
                 "condition": "is_gryffindor",
             },
             {
-                "text": "[葛來分多路線] [選項 B] 交出石頭。",
-                "result": "[BAD END - 黑暗降臨] 佛地魔重獲新生，世界陷入黑暗。",
+                "text": "[Gryffindor Route] [Choice B] Hand over the Stone.",
+                "result": "[BAD END - Darkness Falls] Voldemort regains his full strength "
+                           "and the world is plunged into darkness.",
                 "next_id": None,
                 "effect": None,
                 "condition": "is_gryffindor",
             },
             {
-                "text": "[史萊哲林路線] [選項 A] 『教導我黑魔法，我就把石頭給你。』(加入)",
-                "result": "[VILLAIN END - 黑魔王的學徒] 你成為史上最強大的食死人。",
+                "text": "[Slytherin Route] [Choice A] 'Teach me Dark Magic and the Stone is yours.' (Join)",
+                "result": "[VILLAIN END - The Dark Lord’s Apprentice] You become one of the most powerful Death Eaters ever.",
                 "next_id": None,
                 "effect": None,
                 "condition": "is_slytherin",
             },
             {
-                "text": "[史萊哲林路線] [選項 B] 『你太虛弱了，我不屬於任何人！』(背叛)",
-                "result": "[RIVAL END - 新魔王誕生] 你摧毀奎若，帶著石頭成為第三勢力。",
+                "text": "[Slytherin Route] [Choice B] 'You’re too weak. I belong to no one!' (Betrayal)",
+                "result": "[RIVAL END - A New Dark Lord] You destroy Quirrell and leave with the Stone as a new, third power.",
                 "next_id": None,
                 "effect": None,
                 "condition": "is_slytherin",
             },
             {
-                "text": "[特殊情況] [隱藏選項 C] 用蛇語命令奎若：『停下！別碰他！』",
-                "result": "[SECRET END - 狡猾的勝利] 你利用情報與蛇語干擾佛地魔，靠智慧取勝。",
+                "text": "[Special Case] [Hidden Choice C] Use Parseltongue on Quirrell: 'Stop. Don’t touch him.'",
+                "result": "[SECRET END - Cunning Victory] You use your intel and Parseltongue to disrupt Voldemort "
+                           "and win through cunning rather than brute force.",
                 "next_id": None,
                 "effect": None,
                 "condition": "secret_end_available",

@@ -110,3 +110,10 @@ if __name__ == "__main__":
     from test_gui import run_gui
 
     run_gui()
+
+# Todo:
+# 1.梳理每个choice逻辑是否正确
+# 2.文本框背景、文本字体颜色调整
+# 3.文本换行处理
+# 4.插入所有图片
+# 5.结束画面处理
