@@ -31,6 +31,10 @@ nodes, start_id = get_story()
 state = create_initial_state()
 current_node = get_node(nodes, start_id)
 
+# 章節歷史：用來實現「回到上一章」功能
+# 每次做出選擇前，把 (當前節點ID, state快照) 推入這個列表
+history = []
+
 
 def build_status_text():
     """
@@ -268,11 +272,15 @@ def update_screen():
     for i, choice in enumerate(choices):
         draw_button(-300, start_y - (i * 80), 600, 60, choice["text"], choice)
 
+    # 4. 若有上一章可回，畫一個 Back 按鈕在右上角
+    if history:
+        draw_button(260, 260, 120, 40, "Back", {"__type": "back"})
+
     wn.update()
 
 
 def on_click(x, y):
-    global current_node, is_showing_result, pending_next_node, pending_is_end
+    global current_node, is_showing_result, pending_next_node, pending_is_end, state, history
 
     # 如果當前在 result 畫面，任何點擊都進入下一步
     if is_showing_result:
@@ -293,16 +301,30 @@ def on_click(x, y):
         update_screen()
         return
 
-    # 一般章節畫面：判斷點到哪個選項
+    # 一般章節畫面：判斷點到哪個選項或 Back 按鈕
     for btn in button_zones:
-        bx1, by1, bx2, by2, choice = btn
+        bx1, by1, bx2, by2, obj = btn
         if bx1 <= x <= bx2 and by2 <= y <= by1:
+            # 先處理 Back 按鈕
+            if isinstance(obj, dict) and obj.get("__type") == "back":
+                if history:
+                    last_node_id, prev_state = history.pop()
+                    state = prev_state
+                    current_node = get_node(nodes, last_node_id)
+                    update_screen()
+                return
+
+            # 其餘情況為一般劇情選項
+            choice = obj
             # 找出這個 choice 在當前節點 choices 中的索引，以便選擇對應 result 背景
             all_choices = current_node.get("choices", [])
             try:
                 choice_index = all_choices.index(choice)
             except ValueError:
                 choice_index = -1
+
+            # 在狀態被修改之前，先把當前章節與狀態快照存入歷史
+            history.append((current_node["id"], state.copy()))
 
             next_node = apply_choice(choice, state, nodes, current_node_id=current_node["id"])
 
