@@ -217,7 +217,6 @@ def get_result_bg(node_id: str, choice_index: int) -> str | None:
         # CH6 三個選項 A/B/C
         ("CH6", 0): "Gif/CH6-A.gif",
         ("CH6", 1): "Gif/CH6-B.gif",
-        ("CH6", 2): "Gif/CH6-C.gif",
 
         # CH7 四個選項 A/B/C/D（依不同學院顯示）
         ("CH7", 0): "Gif/CH7-A.gif",
@@ -226,8 +225,8 @@ def get_result_bg(node_id: str, choice_index: int) -> str | None:
         ("CH7", 3): "Gif/CH7-D.gif",
 
         # CH8 兩個選項 A/B（B 需要爬說嘴）
-        ("CH8", 0): "Gif/CH8_A.gif",
-        ("CH8", 1): "Gif/CH8_B.gif",
+        ("CH8", 0): "Gif/CH8-A.gif",
+        ("CH8", 1): "Gif/CH8-B.gif",
 
         # CH9_1 兩個選項 A/B（有 Ron / 沒 Ron）
         ("CH9_1", 0): "Gif/CH9_1_A.gif",
@@ -239,9 +238,9 @@ def get_result_bg(node_id: str, choice_index: int) -> str | None:
         ("CH9_2", 2): "Gif/CH9_2_C.gif",
 
         # CH10 三個結局 A/B/C
-        ("CH10", 0): "Gif/CH10_A.gif",      # 可用 "Gif/CH10_true.gif" 之類
-        ("CH10", 1): "Gif/CH10_B.gif",
-        ("CH10", 2): "Gif/CH10_C.gif",      # 可用 "Gif/CH10_villain.gif" 之類
+        ("CH10", 0): "Gif/CH10-A.gif",      # 可用 "Gif/CH10_true.gif" 之類
+        ("CH10", 1): "Gif/CH10-B.gif",
+        ("CH10", 2): "Gif/CH10-C.gif",      # 可用 "Gif/CH10_villain.gif" 之類
     }
     return result_bg_map.get((node_id, choice_index))
 
@@ -284,7 +283,7 @@ def on_click(x, y):
         if pending_is_end:
             # 結局：顯示最終狀態並結束
             draw_text("=== Game Over ===", -120, 50, size=20, color="red", bg_color="#000000")
-            draw_text(str(state), -300, -20, size=10, color="yellow", bg_color="#000000")
+            # draw_text(str(state), -300, -20, size=10, color="yellow", bg_color="#000000")
             wn.update()
             return
 
