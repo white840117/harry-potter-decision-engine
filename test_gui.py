@@ -88,22 +88,11 @@ def set_background(image_file):
 
 
 def draw_text(text, x, y, size=14, color="white", align="left", bg_color=None):
-    """繪製文字；若有 bg_color，畫較窄且較矮的深色背景，減少遮擋圖片。"""
-    if bg_color:
-        # 縮小背景區域，讓更多背景圖露出
-        pen.goto(x - 5, y + 15)
-        pen.color(bg_color)
-        pen.begin_fill()
-        for _ in range(2):
-            pen.forward(500)  # 原本 620 -> 500
-            pen.right(90)
-            pen.forward(70)   # 原本 100 -> 70
-            pen.right(90)
-        pen.end_fill()
+    """繪製文字。bg_color 參數目前不在此處畫背景，由上層控制。"""
 
     pen.goto(x, y)
     pen.color(color)
-    limit = 100
+    limit = 200
     lines = text.split('\n')
     final_lines = []
     for line in lines:
@@ -149,6 +138,7 @@ def is_choice_visible(choice):
         "is_slytherin": lambda: house == "Slytherin",
         "is_gryffindor_or_ravenclaw": lambda: house in ("Gryffindor", "Ravenclaw"),
         "is_gryffindor": lambda: house == "Gryffindor",
+        "is_ravenclaw": lambda: house == "Ravenclaw",
         "has_parseltongue": lambda: has_parseltongue is True,
         "has_ron": lambda: has_ron is True,
         "no_ron": lambda: not has_ron,
@@ -256,15 +246,27 @@ def update_screen():
     bg_image = get_background_for_node(current_node)
     set_background(bg_image)
 
-    # 統一左邊界座標，讓狀態列、劇情、選項對齊
-    left_x = -300
+    # 2. 上方背景條（由這裡統一繪製，避免多次覆蓋文字）
+    top_bar_height = 100
+    pen.goto(-WIDTH / 2, HEIGHT / 2)
+    pen.color("#111111")
+    pen.begin_fill()
+    for _ in range(2):
+        pen.forward(WIDTH)
+        pen.right(90)
+        pen.forward(top_bar_height)
+        pen.right(90)
+    pen.end_fill()
 
-    # 1. 狀態列
+    # 3. 統一左邊界座標，讓狀態列、劇情靠左上角顯示
+    left_x = -WIDTH / 2 + 20
+
+    # 狀態列（左上角，略微貼近頂端）
     status = build_status_text()
-    draw_text(status, left_x, 260, size=10, color="yellow", bg_color="#111111")
+    draw_text(status, left_x, HEIGHT / 2 - 20, size=10, color="yellow")
 
-    # 2. 劇情文字
-    draw_text(current_node["text"], left_x, 210, size=15, color="white", bg_color="#111111")
+    # 劇情文字（緊接在狀態列下方，同樣上移 20）
+    draw_text(current_node["text"], left_x, HEIGHT / 2 - 60, size=15, color="white")
 
     # 3. 選項按鈕（目前不做條件過濾，直接顯示所有 choices）
     choices = [c for c in current_node.get("choices", []) if is_choice_visible(c)]
@@ -272,9 +274,13 @@ def update_screen():
     for i, choice in enumerate(choices):
         draw_button(-300, start_y - (i * 80), 600, 60, choice["text"], choice)
 
-    # 4. 若有上一章可回，畫一個 Back 按鈕在右上角
+    # 4. 若有上一章可回，畫一個 Back 按鈕在畫面最右上角
     if history:
-        draw_button(260, 260, 120, 40, "Back", {"__type": "back"})
+        btn_w, btn_h = 120, 40
+        margin = 10
+        back_x = WIDTH / 2 - btn_w - margin
+        back_y = HEIGHT / 2 - margin
+        draw_button(back_x, back_y, btn_w, btn_h, "Back", {"__type": "back"})
 
     wn.update()
 
@@ -340,17 +346,33 @@ def on_click(x, y):
             result_bg = get_result_bg(current_node.get("id"), choice_index)
             set_background(result_bg)
 
-            # 統一 result 畫面的左邊界
-            left_x = -300
+            # 在 result 畫面也使用相同的頂部背景條與狀態列 layout
+            top_bar_height = 100
+            pen.goto(-WIDTH / 2, HEIGHT / 2)
+            pen.color("#111111")
+            pen.begin_fill()
+            for _ in range(2):
+                pen.forward(WIDTH)
+                pen.right(90)
+                pen.forward(top_bar_height)
+                pen.right(90)
+            pen.end_fill()
+
+            left_x = -WIDTH / 2 + 20
+
+            # 狀態列（與章節畫面一致，同樣上移 20）
+            status = build_status_text()
+            draw_text(status, left_x, HEIGHT / 2 - 20, size=10, color="yellow")
 
             # 顯示這個選項的 result（如果有），否則提示點擊繼續
+            result_y = HEIGHT / 2 - 60
             if "result" in choice and choice["result"]:
-                draw_text(choice["result"], left_x, 100, size=15, color="white", bg_color="#111111")
+                draw_text(choice["result"], left_x, result_y, size=15, color="white")
             else:
-                draw_text("(No extra result text) Click to continue...", left_x, 0, size=14, color="white", bg_color="#111111")
+                draw_text("(No extra result text) Click to continue...", left_x, result_y, size=14, color="white")
 
-            # 提示
-            draw_text("(Click to continue)", left_x, -150, size=12, color="yellow", bg_color="#111111")
+            # 提示文字放在稍下方
+            draw_text("(Click to continue)", left_x, result_y - 40, size=12, color="yellow")
             wn.update()
             return
 

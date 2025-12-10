@@ -94,7 +94,7 @@ def build_story():
             {
                 # Parseltongue -> gain skill Parseltongue -> go to Chapter 2
                 "text": "[Choice C] Hiss softly and try talking to the snake.",
-                "result": "The snake responds: 'Brazil… that’s my home.'\n"
+                "result": "The snake responds: 'Brazil… that's my home.'\n"
                            "You gain a rare skill: [Parseltongue].",
                 "next_id": "CH2",
                 "effect": effect_gain_parseltongue,
@@ -144,7 +144,7 @@ def build_story():
                 "effect": effect_gain_ron,
             },
             {
-                "text": "[Choice B] Look down on Ron and accept Malfoy’s handshake.",
+                "text": "[Choice B] Look down on Ron and accept Malfoy's handshake.",
                 "result": "You side with Malfoy instead; Ron leaves, hurt and disappointed.",
                 "next_id": "CH4",
                 "effect": effect_gain_malfoy,
@@ -173,7 +173,7 @@ def build_story():
                 "effect": effect_set_gryffindor,
             },
             {
-                "text": "[Choice B] 'I want power and fame – make me strong.' (Ambition)",
+                "text": "[Choice B] 'I want power and fame - make me strong.' (Ambition)",
                 "result": "You are sorted into [Slytherin]. [Intelligence = High].",
                 "next_id": "CH5",
                 "effect": effect_set_slytherin,
@@ -192,20 +192,22 @@ def build_story():
         "id": "CH5",
         "text": (
             "[Chapter 5: The Potions Master] \n"
-            "Scene: In Snape’s potions class, he calls your name and clearly picks on you."
+            "Scene: In Snape's potions class, he calls your name and clearly picks on you."
         ),
         "choices": [
             {
-                "text": "[Choice A] Honestly admit you don’t know the answer.",
+                "text": "[Choice A] Honestly admit you don't know the answer.",
                 "result": "Gryffindor loses points, and students from other houses simply stare at you.",
                 "next_id": "CH6",
-                "effect": None,
+                "effect": None, #文本和图片不能写死格兰芬多扣分-sovled
+                "condition":"is_gryffindor"
             },
             {
-                "text": "[Choice B] Talk back: 'Why don’t you ask Hermione instead?'",
+                "text": "[Choice B] Talk back: 'Why don't you ask Hermione instead?'",
                 "result": "You are given detention and miss a chance to learn properly.",
                 "next_id": "CH6",
                 "effect": None,
+                "condition": "is_ravenclaw",
             },
             {
                 "text": "[Choice C] Speak to Snape after class and demonstrate your talent. (Slytherin only)",
@@ -246,7 +248,7 @@ def build_story():
         "id": "CH7",
         "text": (
             "[Chapter 7: The Troll] \n"
-            "A troll has broken into the castle, and Hermione is still alone in the girls’ bathroom. "
+            "A troll has broken into the castle, and Hermione is still alone in the girls' bathroom. "
             "You have to decide what to do."
         ),
         "choices": [
@@ -260,15 +262,15 @@ def build_story():
             },
             {
                 "text": "[Case 1: Gryffindor / Ravenclaw] [Choice B] Run away to find a teacher.",
-                "result": "By the time help arrives, it’s too late. Hermione is badly injured and leaves school. "
+                "result": "By the time help arrives, it's too late. Hermione is badly injured and leaves school. "
                            "[BAD END - Friendship Broken].",
                 "next_id": None,
                 "effect": None,
                 "condition": "is_gryffindor_or_ravenclaw",
             },
             {
-                "text": "[Case 2: Slytherin] [Choice A] Follow Malfoy’s suggestion and spy on Snape instead.",
-                "result": "You witness the wound on Snape’s leg, but Hermione later leaves school. "
+                "text": "[Case 2: Slytherin] [Choice A] Follow Malfoy's suggestion and spy on Snape instead.",
+                "result": "You witness the wound on Snape's leg, but Hermione later leaves school. "
                            "You become a cold lone wolf.",
                 "next_id": "CH8",
                 "effect": None,
@@ -299,9 +301,9 @@ def build_story():
                 "effect": None,
             },
             {
-                "text": "[Hidden Choice B] (Requires Parseltongue) Listen carefully to the dark figure’s whispers.",
+                "text": "[Hidden Choice B] (Requires Parseltongue) Listen carefully to the dark figure's whispers.",
                 "result": "You understand the snake-like hissing and realize it is a weakened Voldemort. "
-                           "You obtain [Intel: Voldemort’s Weakness].",
+                           "You obtain [Intel: Voldemort's Weakness].",
                 "next_id": "CH9_1",
                 "effect": effect_gain_dark_intel,
                 "condition": "has_parseltongue",
@@ -319,12 +321,12 @@ def build_story():
     nodes["CH9_1"] = {
         "id": "CH9_1",
         "text": (
-            "[Chapter 9 Part 1: Wizard’s Chess] \n"
-            "You arrive at a gigantic wizard’s chessboard and must win the game to advance."
+            "[Chapter 9 Part 1: Wizard's Chess] \n"
+            "You arrive at a gigantic wizard's chessboard and must win the game to advance."
         ),
         "choices": [
             {
-                "text": "[Case 1: With Ron] [Choice A] Accept Ron’s plan to sacrifice himself.",
+                "text": "[Case 1: With Ron] [Choice A] Accept Ron's plan to sacrifice himself.",
                 "result": "Ron is knocked out as a chess piece, and you move on in tears but victorious.",
                 "next_id": "CH9_2",
                 "effect": None,
@@ -357,7 +359,7 @@ def build_story():
         "choices": [
             {
                 "text": "[Case 1: With Hermione] Hermione calmly reasons through the riddle and points out the correct bottle.",
-                "result": "With Hermione’s help, you safely walk through the black flames.",
+                "result": "With Hermione's help, you safely walk through the black flames.",
                 "next_id": "CH10",
                 "effect": None,
                 "condition": "has_hermione",
@@ -371,7 +373,7 @@ def build_story():
             },
             {
                 "text": "[Case 2: Without Hermione] [Hidden Choice B] (Requires Potions Bonus) Analyze the smell carefully.",
-                "result": "You recall Snape’s lessons and manage to identify the antidote.",
+                "result": "You recall Snape's lessons and manage to identify the antidote.",
                 "next_id": "CH10",
                 "effect": None,
                 "condition": "no_hermione_and_potion_bonus",
@@ -389,7 +391,7 @@ def build_story():
         "choices": [
             {
                 "text": "[Gryffindor Route] [Choice A] 'I will never join you!' (Defiance)",
-                "result": "[TRUE END - The Legend Begins] Your mother’s love protects you, "
+                "result": "[TRUE END - The Legend Begins] Your mother's love protects you, "
                            "and Gryffindor wins the House Cup.",
                 "next_id": None,
                 "effect": None,
@@ -405,20 +407,20 @@ def build_story():
             },
             {
                 "text": "[Slytherin Route] [Choice A] 'Teach me Dark Magic and the Stone is yours.' (Join)",
-                "result": "[VILLAIN END - The Dark Lord’s Apprentice] You become one of the most powerful Death Eaters ever.",
+                "result": "[VILLAIN END - The Dark Lord's Apprentice] You become one of the most powerful Death Eaters ever.",
                 "next_id": None,
                 "effect": None,
                 "condition": "is_slytherin",
             },
             {
-                "text": "[Slytherin Route] [Choice B] 'You’re too weak. I belong to no one!' (Betrayal)",
+                "text": "[Slytherin Route] [Choice B] 'You're too weak. I belong to no one!' (Betrayal)",
                 "result": "[RIVAL END - A New Dark Lord] You destroy Quirrell and leave with the Stone as a new, third power.",
                 "next_id": None,
                 "effect": None,
                 "condition": "is_slytherin",
             },
             {
-                "text": "[Special Case] [Hidden Choice C] Use Parseltongue on Quirrell: 'Stop. Don’t touch him.'",
+                "text": "[Special Case] [Hidden Choice C] Use Parseltongue on Quirrell: 'Stop. Don't touch him.'",
                 "result": "[SECRET END - Cunning Victory] You use your intel and Parseltongue to disrupt Voldemort "
                            "and win through cunning rather than brute force.",
                 "next_id": None,
