@@ -111,13 +111,15 @@ def draw_button(x, y, w, h, text, choice_obj):
     for _ in range(2):
         pen.forward(w)
         pen.right(90)
-        pen.forward(h)
+        # 將按鈕高度略微減少，讓背景露出更多
+        pen.forward(h - 10)
         pen.right(90)
     pen.end_fill()
 
-    pen.goto(x + 15, y - 35)
-    pen.color("#00ffcc")
-    pen.write(text, align="left", font=("Arial", 12, "normal"))
+    # 調整文字位置以適配較矮的按鈕，並改用白色文字
+    pen.goto(x + 15, y - 30)
+    pen.color("white")
+    pen.write(text, align="left", font=("Arial", 12, "bold"))
 
     button_zones.append((x, y, x + w, y - h, choice_obj))
 
@@ -270,9 +272,11 @@ def update_screen():
 
     # 3. 選項按鈕（目前不做條件過濾，直接顯示所有 choices）
     choices = [c for c in current_node.get("choices", []) if is_choice_visible(c)]
-    start_y = -40
+    # 調整選項區塊的起始位置與間距，讓選項之間的距離縮小 20
+    start_y = -140
+    step_y = 60  # 原本 80，現在縮小 20
     for i, choice in enumerate(choices):
-        draw_button(-300, start_y - (i * 80), 600, 60, choice["text"], choice)
+        draw_button(-300, start_y - (i * step_y), 600, 60, choice["text"], choice)
 
     # 4. 若有上一章可回，畫一個 Back 按鈕在畫面最右上角
     if history:

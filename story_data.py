@@ -207,7 +207,7 @@ def build_story():
                 "result": "You are given detention and miss a chance to learn properly.",
                 "next_id": "CH6",
                 "effect": None,
-                "condition": "is_ravenclaw",
+                "condition": "is_gryffindor_or_ravenclaw",
             },
             {
                 "text": "[Choice C] Speak to Snape after class and demonstrate your talent. (Slytherin only)",
