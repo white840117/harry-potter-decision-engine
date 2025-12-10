@@ -40,37 +40,11 @@ def get_story():
     return build_story()
 
 
-# ------------ 简单命令行试玩 ------------
+""" 简单命令行试玩 / 或作为 GUI 入口 """
+
+
 if __name__ == "__main__":
-    nodes, start_id = build_story()
-    state = create_initial_state()
-    node = get_node(nodes, start_id)
+    # 直接启动 Turtle GUI（test_gui.py 中的 run_gui 會自行從 main 取得故事和狀態）
+    from test_gui import run_gui
 
-    while True:
-        print("\n--------------------")
-        print(node["text"])
-        print("--------------------")
-
-        for i, choice in enumerate(node["choices"], start=1):
-            print(f"{i}. {choice['text']}")
-
-        raw = input("Please enter your choice(1/2/3...):")
-        try:
-            idx = int(raw) - 1
-            choice = node["choices"][idx]
-        except (ValueError, IndexError):
-            print("Wrong input. Try again")
-            continue
-
-
-        next_node = apply_choice(choice, state, nodes)
-        # 新增：如果有結果描述，先打印出來
-        if "result" in choice and choice["result"]:
-            print("\nresult:", choice["result"])
-
-        if next_node is None:
-            print("\n=== Game over ===")
-            print("Current state:", state)
-            break
-        else:
-            node = next_node
+    run_gui()
