@@ -263,12 +263,12 @@ def update_screen():
     # 3. 統一左邊界座標，讓狀態列、劇情靠左上角顯示
     left_x = -WIDTH / 2 + 20
 
-    # 狀態列（左上角，略微貼近頂端）
+    # 狀態列（左上角，略微貼近頂端，再向上 10）
     status = build_status_text()
     draw_text(status, left_x, HEIGHT / 2 - 20, size=10, color="yellow")
 
-    # 劇情文字（緊接在狀態列下方，同樣上移 20）
-    draw_text(current_node["text"], left_x, HEIGHT / 2 - 60, size=15, color="white")
+    # 劇情文字（緊接在狀態列下方，同樣再向上 10）
+    draw_text(current_node["text"], left_x, HEIGHT / 2 - 50, size=15, color="white")
 
     # 3. 選項按鈕（目前不做條件過濾，直接顯示所有 choices）
     choices = [c for c in current_node.get("choices", []) if is_choice_visible(c)]
@@ -283,7 +283,7 @@ def update_screen():
         btn_w, btn_h = 120, 40
         margin = 10
         back_x = WIDTH / 2 - btn_w - margin
-        back_y = HEIGHT / 2 - margin
+        back_y = HEIGHT / 2 - margin + 10
         draw_button(back_x, back_y, btn_w, btn_h, "Back", {"__type": "back"})
 
     wn.update()
@@ -369,7 +369,7 @@ def on_click(x, y):
             draw_text(status, left_x, HEIGHT / 2 - 20, size=10, color="yellow")
 
             # 顯示這個選項的 result（如果有），否則提示點擊繼續
-            result_y = HEIGHT / 2 - 60
+            result_y = HEIGHT / 2 - 50
             if "result" in choice and choice["result"]:
                 draw_text(choice["result"], left_x, result_y, size=15, color="white")
             else:
