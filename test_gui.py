@@ -8,7 +8,7 @@ WIDTH, HEIGHT = 1200, 675
 
 # ------------ 初始化 Turtle 畫面與全域物件 ------------
 wn = turtle.Screen()
-wn.title("Harry Potter: The Choice of Destiny V3.2")
+wn.title("Harry Potter: The Choice of Destiny")
 wn.bgcolor("#2b2b2b")
 wn.setup(width=WIDTH, height=HEIGHT)
 wn.tracer(0)
@@ -106,7 +106,7 @@ def draw_text(text, x, y, size=14, color="white", align="left", bg_color=None):
 
 def draw_button(x, y, w, h, text, choice_obj):
     pen.goto(x, y)
-    pen.color("#4a4a4a")
+    pen.color("#1E1E1E")
     pen.begin_fill()
     for _ in range(2):
         pen.forward(w)
@@ -117,7 +117,15 @@ def draw_button(x, y, w, h, text, choice_obj):
     pen.end_fill()
 
     # 調整文字位置以適配較矮的按鈕，並改用白色文字
-    pen.goto(x + 15, y - 30)
+    text_y = y - 30
+    text_x = x + 15
+    # 如果是 Back 按鈕，只移動文字位置（矩形不變）
+    if isinstance(choice_obj, dict) and choice_obj.get("__type") == "back":
+        # 在目前基準上，文字往下 20、往右 40
+        text_y = y - 22
+        text_x = x + 36
+
+    pen.goto(text_x, text_y)
     pen.color("white")
     pen.write(text, align="left", font=("Arial", 12, "bold"))
 
@@ -265,7 +273,7 @@ def update_screen():
 
     # 狀態列（左上角，略微貼近頂端，再向上 10）
     status = build_status_text()
-    draw_text(status, left_x, HEIGHT / 2 - 20, size=10, color="yellow")
+    draw_text(status, left_x, HEIGHT / 2 - 20, size=10, color="burlywood1")
 
     # 劇情文字（緊接在狀態列下方，同樣再向上 10）
     draw_text(current_node["text"], left_x, HEIGHT / 2 - 50, size=15, color="white")
@@ -280,7 +288,7 @@ def update_screen():
 
     # 4. 若有上一章可回，畫一個 Back 按鈕在畫面最右上角
     if history:
-        btn_w, btn_h = 120, 40
+        btn_w, btn_h = 100, 40
         margin = 10
         back_x = WIDTH / 2 - btn_w - margin
         back_y = HEIGHT / 2 - margin + 10
@@ -299,8 +307,20 @@ def on_click(x, y):
         button_zones.clear()
 
         if pending_is_end:
-            # 結局：顯示最終狀態並結束
-            draw_text("=== Game Over ===", -120, 50, size=20, color="red", bg_color="#000000")
+            # 結局：在背景圖上先畫一個黑色矩形作為底，再顯示 Game Over 文本
+            # 黑色矩形：寬 1600、高 300，置中覆蓋中間區域
+            pen.goto(-800, 150)  # 左上角 (-1600/2, 300/2)
+            pen.color("black")
+            pen.begin_fill()
+            for _ in range(2):
+                pen.forward(1600)
+                pen.right(90)
+                pen.forward(180)
+                pen.right(90)
+            pen.end_fill()
+
+            # 在矩形上方顯示 Game Over 文本
+            draw_text("=== Game Over ===", -120, 50, size=25, color="burlywood1")
             # draw_text(str(state), -300, -20, size=10, color="yellow", bg_color="#000000")
             wn.update()
             return
@@ -366,7 +386,7 @@ def on_click(x, y):
 
             # 狀態列（與章節畫面一致，同樣上移 20）
             status = build_status_text()
-            draw_text(status, left_x, HEIGHT / 2 - 20, size=10, color="yellow")
+            draw_text(status, left_x, HEIGHT / 2 - 20, size=10, color="burlywood1")
 
             # 顯示這個選項的 result（如果有），否則提示點擊繼續
             result_y = HEIGHT / 2 - 50
@@ -376,7 +396,7 @@ def on_click(x, y):
                 draw_text("(No extra result text) Click to continue...", left_x, result_y, size=14, color="white")
 
             # 提示文字放在稍下方
-            draw_text("(Click to continue)", left_x, result_y - 40, size=12, color="yellow")
+            draw_text("(Click to continue)", left_x, result_y - 45, size=12, color="burlywood1")
             wn.update()
             return
 
