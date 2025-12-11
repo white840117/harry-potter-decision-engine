@@ -113,9 +113,11 @@ if __name__ == "__main__":
 
 # Todo:
 # 1.梳理每个choice逻辑是否正确
-# 2.文本框背景、文本字体颜色调整
+# 2.文本框背景、文本字体颜色调整- kinda solved
 # 3.文本换行处理- solved（无太长文本）
 # 4.插入所有图片
-# 5.结束画面处理
-# 6.所有文本确认（提示词删除）
+# 5.结束画面处理- kinda solved
+# 6.所有文本确认（提示词删除）- partially
 # 7.coding englishlize
+# 8.CH9-Choice B 没有写good end、bad end过场text，且需要再编写逻辑
+# 9.选择里的Choice A/B/C文本是否保留，如保留CH78910要确认顺序是否对（有的学院可能开始就是Choice B）
