@@ -1,217 +1,183 @@
 """story_data.py
-专门放剧情数据。结构和 main.py 一样：
-- build_story() 返回 (nodes, start_id)
+Stores all story nodes and logic.
 """
-
-# 下面这些函數，用來修改 state
-# 和 main.py 裡的 create_initial_state 對應起來用就行
 
 
 def effect_awaken_magic(state):
-    # 玩家覺醒魔力：【魔力覺醒】
     state["magic_awakened"] = True
 
 
 def effect_gain_parseltongue(state):
-    # 玩家獲得技能：【爬說嘴 (Parseltongue)】
     state["has_parseltongue"] = True
 
 
 def effect_gain_ron(state):
-    # 獲得好友 Ron
     state["has_ron"] = True
 
+
 def effect_gain_malfoy(state):
-    # 與馬份結盟（這裡用一個簡單的標記）
     state["has_malfoy"] = True
 
 
 def effect_set_gryffindor(state):
-    # 分院到葛來分多，智力普通，暫無 Gryffindor 朋友
     state["house"] = "Gryffindor"
     state["intelligence"] = "Normal"
-    # state["has_ron"] = False
-    # state["has_hermione"] = False
 
 
 def effect_set_slytherin(state):
-    # 分院到史萊哲林，智力高，暫無 Gryffindor 朋友
     state["house"] = "Slytherin"
     state["intelligence"] = "High"
-    # state["has_ron"] = False
-    # state["has_hermione"] = False
 
 
 def effect_set_ravenclaw(state):
-    # 分院到雷文克勞，智力高，先不設置好友
     state["house"] = "Ravenclaw"
     state["intelligence"] = "High"
 
 
 def effect_gain_potion_bonus(state):
-    # 取得魔藥學加成
     state["has_potion_bonus"] = True
 
 
 def effect_gain_hermione(state):
-    # 妙麗加入隊伍
     state["has_hermione"] = True
 
 
 def effect_gain_dark_intel(state):
-    # 獲得黑魔王的弱點情報
     state["has_dark_intel"] = True
 
 
 def build_story():
-    """返回 (nodes, start_id)。nodes 里面存所有章节。"""
     nodes = {}
 
-    # 第一章：爬蟲館的意外 (The Vanishing Glass) – now in English
+    # --- Chapter 1 ---
     nodes["CH1"] = {
         "id": "CH1",
         "text": (
             "[Chapter 1: The Vanishing Glass] \n"
-            "Dudley shoves you aside and presses his face against the glass. "
-            "Inside the enclosure, a large snake quietly watches you."
+            "Dudley shoves you aside. A large snake quietly watches you inside the enclosure."
         ),
         "choices": [
             {
-                # Get angry at the glass -> magic awakens -> go to Chapter 2
-                "text": "[Choice A] Glare at the glass, imagining it vanishing.",
-                "result": "The glass suddenly disappears and Dudley falls into the water.\n"
-                           "Your hidden magic awakens: [Magic Awakened]",
+                "text": "Glare at the glass, imagining it vanishing.",
+                "result": "The glass disappears! Your hidden magic awakens: [Magic Awakened]",
                 "next_id": "CH2",
                 "effect": effect_awaken_magic,
             },
             {
-                # BAD END: a completely ordinary life, game ends here
-                "text": "[Choice B] Swallow your anger and quietly walk away.",
-                "result": "You suppress your gift and live an ordinary life under the stairs.",
-                "next_id": None,   # 沒有下一章，結局
-                "effect": None,
+                "text": "Swallow your anger and walk away.",
+                "result": "[BAD END] You suppress your gift and live an ordinary life.",
+                "next_id": None,
             },
             {
-                # Parseltongue -> gain skill Parseltongue -> go to Chapter 2
-                "text": "[Choice C] Hiss softly and try talking to the snake.",
-                "result": "The snake responds: 'Brazil… that's my home.'\n"
-                           "You gain a rare skill: [Parseltongue].",
+                "text": "Hiss softly and try talking to the snake.",
+                "result": "The snake responds! You gain a rare skill: [Parseltongue].",
                 "next_id": "CH2",
                 "effect": effect_gain_parseltongue,
             },
         ],
     }
 
-    # 第二章：海格與信 (The Keeper of Keys) – now in English
+    # --- Chapter 2 ---
     nodes["CH2"] = {
         "id": "CH2",
         "text": (
             "[Chapter 2: The Keeper of Keys] \n"
-            "In the middle of a stormy night, Hagrid bursts through the door "
-            "and hands you a slightly squashed birthday cake."
+            "Hagrid bursts through the door and hands you a birthday cake."
         ),
         "choices": [
             {
-                # Normal route to Chapter 3
-                "text": "[Choice A] Eat the cake and ask about your past.",
-                "result": "You learn that your parents were heroes, murdered by Voldemort.",
-                "next_id": "CH3",   # 按劇情：跳轉第三章
-                "effect": None,
+                "text": "Eat the cake and ask about your past.",
+                "result": "You learn that your parents were heroes murdered by Voldemort.",
+                "next_id": "CH3",
             },
             {
-                # BAD END: miss the opportunity
-                "text": "[Choice B] Refuse to believe in magic.",
-                "result": "Hagrid leaves in disappointment, and you lose your chance to attend Hogwarts.",
+                "text": "Refuse to believe in magic.",
+                "result": "[BAD END] Hagrid leaves in disappointment. You missed your chance.",
                 "next_id": None,
-                "effect": None,
             },
         ],
     }
 
-    # 第三章：火車上的社交 (The Hogwarts Express) – now in English
+    # --- Chapter 3 ---
     nodes["CH3"] = {
         "id": "CH3",
         "text": (
             "[Chapter 3: The Hogwarts Express] \n"
-            "On the Hogwarts Express. Ron enters the compartment looking for a seat, "
-            "and soon afterward Malfoy appears, trying to provoke you."
+            "Ron is looking for a seat. Malfoy appears and tries to provoke you."
         ),
         "choices": [
             {
-                "text": "[Choice A] Share your sweets with Ron and ignore Malfoy.",
-                "result": "You and Ron quickly become good friends.",
+                "text": "Share sweets with Ron and ignore Malfoy.",
+                "result": "You and Ron become friends.",
                 "next_id": "CH4",
                 "effect": effect_gain_ron,
             },
             {
-                "text": "[Choice B] Look down on Ron and accept Malfoy's handshake.",
-                "result": "You side with Malfoy instead; Ron leaves, hurt and disappointed.",
+                "text": "Accept Malfoy's handshake.",
+                "result": "You and Malfoy become friends. Ron leaves, disappointed.",
                 "next_id": "CH4",
                 "effect": effect_gain_malfoy,
             },
             {
-                "text": "[Choice C] Ignore everyone and quietly read your book alone.",
-                "result": "You choose solitude and become a quiet observer of others.",
+                "text": "Ignore everyone and read alone.",
+                "result": "You choose solitude.",
                 "next_id": "CH4",
-                "effect": None,
             },
         ],
     }
 
-    # 第四章：分類帽的決斷 (The Sorting Hat) – now in English
+    # --- Chapter 4 ---
     nodes["CH4"] = {
         "id": "CH4",
         "text": (
             "[Chapter 4: The Sorting Hat] \n"
-            "The Sorting Hat is placed on your head, whispering as it peers into your mind."
+            "The Sorting Hat is placed on your head."
         ),
         "choices": [
             {
-                "text": "[Choice A] 'Not Slytherin… please not Slytherin!' (Courage Route)",
-                "result": "You are sorted into [Gryffindor]. [Intelligence = Normal].",
+                "text": "'Not Slytherin... please not Slytherin!'",
+                "result": "You are sorted into [Gryffindor]. (Intel: Normal)",
                 "next_id": "CH5",
                 "effect": effect_set_gryffindor,
             },
             {
-                "text": "[Choice B] 'I want power and fame - make me strong.' (Ambition Route)",
-                "result": "You are sorted into [Slytherin]. [Intelligence = High].",
+                "text": "'I want power and fame.'",
+                "result": "You are sorted into [Slytherin]. (Intel: High)",
                 "next_id": "CH5",
                 "effect": effect_set_slytherin,
             },
             {
-                "text": "[Choice C] 'I value wisdom above all.' (Wisdom Route)",
-                "result": "You are sorted into [Ravenclaw]. [Intelligence = High].",
+                "text": "'I value wisdom above all.'",
+                "result": "You are sorted into [Ravenclaw]. (Intel: High)",
                 "next_id": "CH5",
                 "effect": effect_set_ravenclaw,
             },
         ],
     }
 
-    # 第五章：魔藥學的刁難 (The Potions Master) – now in English
+    # --- Chapter 5 ---
     nodes["CH5"] = {
         "id": "CH5",
         "text": (
             "[Chapter 5: The Potions Master] \n"
-            "In Snape's potions class, he calls your name and clearly picks on you."
+            "Snape calls your name and mocks you in front of the class."
         ),
         "choices": [
             {
-                "text": "[Choice A] Honestly admit you don't know the answer.",
-                "result": "Gryffindor loses points, and students from other houses simply stare at you.",
+                "text": "Honestly admit you don't know.",
+                "result": "Gryffindor loses points.",
                 "next_id": "CH6",
-                "effect": None,
-                "condition":"is_gryffindor"
+                "condition": "is_gryffindor"
             },
             {
-                "text": "[Choice B] Talk back: 'Why don't you ask Hermione instead?'",
-                "result": "You are given detention and miss a chance to learn properly.",
+                "text": "Talk back: 'Why don't you ask Hermione?'",
+                "result": "You get detention.",
                 "next_id": "CH6",
-                "effect": None,
                 "condition": "is_gryffindor_or_ravenclaw",
             },
             {
-                "text": "[Choice C] Speak to Snape after class and demonstrate your talent. (Slytherin only)",
-                "result": "Impressed by your ambition, Snape secretly teaches you advanced potion skills.",
+                "text": "Speak to Snape after class (Show Talent).",
+                "result": "Snape is impressed and teaches you advanced skills. [Potion Bonus Obtained]",
                 "next_id": "CH6",
                 "effect": effect_gain_potion_bonus,
                 "condition": "is_slytherin",
@@ -219,66 +185,57 @@ def build_story():
         ],
     }
 
-    # 第六章：午夜決鬥 (The Midnight Duel) – now in English
+    # --- Chapter 6 ---
     nodes["CH6"] = {
         "id": "CH6",
         "text": (
             "[Chapter 6: The Midnight Duel] \n"
-            "You and your friends have accidentally wandered into the third-floor "
-            "forbidden corridor and now stand before a locked door."
+            "You stand before a locked door in the forbidden corridor."
         ),
         "choices": [
             {
-                "text": "[Choice A] Use 'Alohomora' to unlock the door.",
-                "result": "The door swings open, revealing a massive three-headed dog guarding a trapdoor.",
+                "text": "Use 'Alohomora' to unlock the door.",
+                "result": "The door opens, revealing a three-headed dog.",
                 "next_id": "CH7",
-                "effect": None,
             },
             {
-                "text": "[Choice B] Panic, surrender, or try to flee.",
-                "result": "You are caught by the school and expelled. [BAD END - Expelled].",
+                "text": "Panic and try to flee.",
+                "result": "[BAD END] You are caught by Filch and expelled.",
                 "next_id": None,
-                "effect": None,
             },
         ],
     }
 
-    # 第七章：萬聖節巨怪 (The Troll) – now in English
+    # --- Chapter 7 ---
     nodes["CH7"] = {
         "id": "CH7",
         "text": (
             "[Chapter 7: The Troll] \n"
-            "A troll has broken into the castle, and Hermione is still alone in the girls' bathroom. "
-            "You have to decide what to do."
+            "A troll is in the castle. Hermione is trapped in the bathroom."
         ),
         "choices": [
             {
-                "text": "[Choice A] Rush to save Hermione and attack the troll!",
-                "result": "You and Ron defeat the troll together. The 'Golden Trio' bond is formed, "
-                           "and Hermione joins your party.",
+                "text": "Rush to save Hermione!",
+                "result": "You defeat the troll. You also make friends with Hermione.",
                 "next_id": "CH8",
                 "effect": effect_gain_hermione,
                 "condition": "is_gryffindor_or_ravenclaw",
             },
             {
-                "text": "[Choice B] Run away to find a teacher.",
-                "result": "By the time help arrives, it's too late. Hermione is badly injured and leaves school. "
-                           "[BAD END - Friendship Broken].",
+                "text": "Run away to find a teacher.",
+                "result": "[BAD END] It was too late. Hermione is badly injured and leaves school.",
                 "next_id": None,
-                "effect": None,
                 "condition": "is_gryffindor_or_ravenclaw",
             },
             {
-                "text": "[Choice A] Follow Malfoy's suggestion and spy on Snape instead.",
-                "result": "You witness the wound on Snape's leg, but Hermione later leaves school. "
-                           "You become a cold lone wolf.",
+                "text": "Spy on Snape (Ignore the Troll).",
+                "result": "You see Snape's leg wound. You remain a lone wolf.",
                 "next_id": "CH8",
-                "effect": None,
                 "condition": "is_slytherin",
             },
             {
-                "text": "[Choice B] Disobey Malfoy and go rescue Hermione instead.",
-                "result": "You save Hermione, but Slytherins ostracize you. Hermione still isn't sure she can trust you.",
+                "text": "Disobey Malfoy and save Hermione.",
+                "result": "You save her, but your own house ostracizes you.",
                 "next_id": "CH8",
                 "effect": effect_gain_hermione,
                 "condition": "is_slytherin",
@@ -286,146 +243,149 @@ def build_story():
         ],
     }
 
-    # 第八章：禁忌森林 (The Forbidden Forest) – now in English
+    # --- Chapter 8 ---
     nodes["CH8"] = {
         "id": "CH8",
         "text": (
             "[Chapter 8: The Forbidden Forest] \n"
-            "You enter the Forbidden Forest and encounter a dark figure drinking unicorn blood."
+            "A dark figure is drinking unicorn blood."
         ),
         "choices": [
             {
-                "text": "[Choice A] Freeze in place and wait for help.",
-                "result": "The centaur Firenze arrives just in time to save you and hints that Voldemort is returning.",
+                "text": "Freeze and wait for help.",
+                "result": "Firenze the centaur saves you.",
                 "next_id": "CH9_1",
-                "effect": None,
             },
             {
-                "text": "[Choice B] Attack the figure or turn and run blindly.",
-                "result": "You confront the dark figure head-on and are killed. [BAD END - Death].",
-                "next_id": None,
-                "effect": None,
-            },
-            {
-                "text": "[Choice C] (Needs Parseltongue) Listen carefully to the dark figure's whispers.",
-                "result": "You understand the snake-like hissing and realize it is a weakened Voldemort. "
-                           "You obtain [Intel: Voldemort's Weakness].",
+                "text": "Listen to the whispers (Parseltongue).",
+                "result": "You realize it is Voldemort and learn his weakness. [Intel Obtained]",
                 "next_id": "CH9_1",
                 "effect": effect_gain_dark_intel,
                 "condition": "has_parseltongue",
-            },#changed the sequence of B and C as C needs condition-Todo: manually match the pics
+            },
+            {
+                "text": "Attack or Run blindly.",
+                "result": "[BAD END] The figure kills you instantly.",
+                "next_id": None,
+            },
         ],
     }
 
+    # --- Chapter 9 Part 1 (Chess) ---
     nodes["CH9_1"] = {
         "id": "CH9_1",
         "text": (
             "[Chapter 9 Part 1: Wizard's Chess] \n"
-            "You arrive at a gigantic wizard's chessboard and must win the game to advance."
+            "A giant chessboard blocks your path."
         ),
         "choices": [
+            # 1. Has Ron -> Win
             {
-                "text": "[Choice A] Accept Ron's plan to sacrifice himself.",
-                "result": "Ron is knocked out as a chess piece, and you move on in tears but victorious.",
+                "text": "Let Ron sacrifice himself to win.",
+                "result": "Ron falls, but you win the game.",
                 "next_id": "CH9_2",
-                "effect": None,
                 "condition": "has_ron",
             },
+            # 2. No Ron, High Intel -> Win
             {
-                "text": "[Choice A] Play the game yourself, sacrificing pieces.",
-                "result": "If your Intelligence is High, you barely manage to win; if not, you lose the battle.",
-                "next_id": "CH9_2",  # 之後可在 main 中根據智力判定是否 BAD END
-                "effect": None,
-                "condition": "no_ron",
-            },#没有写good end、bad end过场text，且需要再编写逻辑-Todo
+                "text": "Play the game yourself (High Intel).",
+                "result": "Using your superior intellect, you barely manage to win.",
+                "next_id": "CH9_2",
+                "condition": "no_ron_high_intel",
+            },
+            # 3. No Ron, Normal Intel -> Lose
             {
-                "text": "[Choice B] Try to cheat.",
-                "result": "You break the rules, and the enchanted pieces turn on you. [BAD END - Crushed].",
-                "next_id": None,  # BAD END with Cheat
-                "effect": None,
+                "text": "Play the game yourself.",
+                "result": "[BAD END] You are not good enough at chess and get checkmated (crushed).",
+                "next_id": None,
+                "condition": "no_ron_normal_intel",
+            },
+            # 4. Cheat -> Die
+            {
+                "text": "Try to cheat.",
+                "result": "[BAD END] The enchanted pieces turn on you.",
+                "next_id": None,
                 "condition": "no_ron",
             },
         ],
     }
 
+    # --- Chapter 9 Part 2 (Potions) ---
     nodes["CH9_2"] = {
         "id": "CH9_2",
         "text": (
             "[Chapter 9 Part 2: The Potions Fire] \n"
-            "Black flames block your path, and seven bottles of potion sit on a table before you."
+            "Seven bottles, black flames. A logic puzzle."
         ),
         "choices": [
+            # 1. Has Hermione -> Win
             {
-                "text": "Hermione calmly reasons through the riddle and points out the correct bottle.",# with Hermione
-                "result": "With Hermione's help, you safely walk through the black flames.",
+                "text": "Let Hermione solve the riddle.",
+                "result": "Hermione solves it instantly.",
                 "next_id": "CH10",
-                "effect": None,
                 "condition": "has_hermione",
             },
+            # 2. No Hermione, Potion Bonus -> Win
             {
-                "text": "[Choice A] Pick a random bottle and drink it.",
-                "result": "You gamble with your life and lose. [BAD END - Poisoned].",
-                "next_id": None,
-                "effect": None,
-                "condition": "no_hermione",
-            },
-            {
-                "text": "[Choice B] (Requires Potions Bonus) Analyze the smell carefully.",
-                "result": "You recall Snape's lessons and manage to identify the antidote.",
+                "text": "Analyze the smell (Potion Bonus).",
+                "result": "You identify the antidote thanks to Snape's training.",
                 "next_id": "CH10",
-                "effect": None,
-                "condition": "no_hermione_and_potion_bonus",
+                "condition": "no_hermione_potion_bonus",
+            },
+            # 3. No Hermione -> Die
+            {
+                "text": "Drink a random bottle.",
+                "result": "[BAD END] You drank poison.",
+                "next_id": None,
+                "condition": "no_hermione",
             },
         ],
     }
 
+    # --- Chapter 10 (Ending) ---
     nodes["CH10"] = {
         "id": "CH10",
         "text": (
             "[Chapter 10: The Man with Two Faces] \n"
-            "You now face the combined threat of Quirrell and Voldemort. Your fate is about to be decided."
+            "Quirrell removes his turban. Voldemort commands him to seize the Stone."
         ),
         "choices": [
+            # True End (Gryffindor)
             {
-                "text": "[Choice A] 'I will never join you!' (Defiance)",
-                "result": "[TRUE END - The Legend Begins] Your mother's love protects you, "
-                           "and Gryffindor wins the House Cup.",
+                "text": "'I will never join you!'",
+                "result": "[TRUE END] Love protects you. Gryffindor wins the House Cup.",
                 "next_id": None,
-                "effect": None,
                 "condition": "is_gryffindor",
             },
+            # Bad End (Gryffindor/Ravenclaw)
             {
-                "text": "[Choice B] Hand over the Stone.",
-                "result": "[BAD END - Darkness Falls] Voldemort regains his full strength "
-                           "and the world is plunged into darkness.",
+                "text": "Hand over the Stone.",
+                "result": "[BAD END - Darkness Falls] Voldemort returns.",
                 "next_id": None,
-                "effect": None,
-                "condition": "is_gryffindor_or_ravenclaw", # choice B 这个表述在这里要删掉吗
+                "condition": "is_gryffindor_or_ravenclaw",
             },
+            # Villain End (Slytherin)
             {
-                "text": "[Choice A] 'Teach me Dark Magic and the Stone is yours.' (Join)",
-                "result": "[VILLAIN END - The Dark Lord's Apprentice] You become one of the most powerful Death Eaters ever.",
+                "text": "'Teach me Dark Magic.' (Join him)",
+                "result": "[VILLAIN END] You become a powerful Death Eater.",
                 "next_id": None,
-                "effect": None,
                 "condition": "is_slytherin",
             },
+            # Rival End (Slytherin)
             {
-                "text": "[Choice B] 'You're too weak. I belong to no one!' (Betrayal)",
-                "result": "[RIVAL END - A New Dark Lord] You destroy Quirrell and leave with the Stone as a new, third power.",
+                "text": "'I belong to no one!' (Betray him)",
+                "result": "[RIVAL END] You take the Stone for yourself.",
                 "next_id": None,
-                "effect": None,
                 "condition": "is_slytherin",
             },
+            # Secret End (Skill + Intel)
             {
-                "text": "[Choice C] Use Parseltongue on Quirrell: 'Stop. Don't touch him.'",
-                "result": "[SECRET END - Cunning Victory] You use your intel and Parseltongue to disrupt Voldemort "
-                           "and win through cunning rather than brute force.",
+                "text": "[Parseltongue] 'Stop. Don't touch him.'",
+                "result": "[SECRET END] You disrupt Voldemort using his own language and weakness.",
                 "next_id": None,
-                "effect": None,
-                "condition": "secret_end_available", #choice C在这里的表述也不一定适合ravenclaw
+                "condition": "secret_end_available",
             },
         ],
     }
 
-    start_id = "CH1"
-    return nodes, start_id
+    return nodes, "CH1"

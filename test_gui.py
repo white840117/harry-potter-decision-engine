@@ -1,12 +1,10 @@
 import turtle
 import os
-
 from main import get_story, create_initial_state, apply_choice, get_node
 
 WIDTH, HEIGHT = 1200, 675
 
-
-# ------------ 初始化 Turtle 畫面與全域物件 ------------
+# ------------ Init Turtle ------------
 wn = turtle.Screen()
 wn.title("Harry Potter: The Choice of Destiny")
 wn.bgcolor("#2b2b2b")
@@ -17,113 +15,103 @@ pen = turtle.Turtle()
 pen.hideturtle()
 pen.penup()
 
-button_zones = []  # 儲存按鈕座標與對應的選項物件
-
-# 是否目前在顯示 result 畫面
+button_zones = []  # Stores (x1, y1, x2, y2, choice_obj)
 is_showing_result = False
-# 在 result 畫面點擊後要前往的下一個節點（或 None 表示結局畫面）
 pending_next_node = None
 pending_is_end = False
+history = []
 
-
-# 從 main / story_data 取得故事與狀態
+# Load Story
 nodes, start_id = get_story()
 state = create_initial_state()
 current_node = get_node(nodes, start_id)
 
-# 章節歷史：用來實現「回到上一章」功能
-# 每次做出選擇前，把 (當前節點ID, state快照) 推入這個列表
-history = []
-
 
 def build_status_text():
-    """
-    - 顯示目前章節 ID
-    - 學院（house）
-    - 智力（intelligence）
-    - 技能：爬說嘴 / 魔藥加成
-    - 朋友：Ron / Hermione
-    - 情報：是否掌握黑魔王情報
-    """
-
     chapter = current_node.get("id", "?")
-
-    house = state.get("house") or "Not assigned"
+    house = state.get("house") or "None"
     intelligence = state.get("intelligence") or "Normal"
 
     skills = []
-    if state.get("has_parseltongue"):
-        skills.append("Parseltongue")
-    if state.get("has_potion_bonus"):
-        skills.append("Potion Bonus")
+    if state.get("has_parseltongue"): skills.append("Parseltongue")
+    if state.get("has_potion_bonus"): skills.append("Potion+")
     skills_text = ",".join(skills) if skills else "None"
 
     friends = []
-    if state.get("has_ron"):
-        friends.append("Ron")
-    if state.get("has_hermione"):
-        friends.append("Hermione")
-    if state.get("has_malfoy"):
-        friends.append("Malfoy")
+    if state.get("has_ron"): friends.append("Ron")
+    if state.get("has_hermione"): friends.append("Hermione")
+    if state.get("has_malfoy"): friends.append("Malfoy")
     friends_text = ",".join(friends) if friends else "None"
 
-    intel_text = "Dark Secrets" if state.get("has_dark_intel") else "None"
+    intel_text = "Yes" if state.get("has_dark_intel") else "No"
 
     return (
-        f"Chapter: {chapter} | House: {house} | Intelligence: {intelligence} | Skill: {skills_text} | Friend: {friends_text} | Info: {intel_text}"
+        f"Chap: {chapter} | House: {house} | Intel: {intelligence} | "
+        f"Skill: {skills_text} | Friend: {friends_text} | Dark Info: {intel_text}"
     )
 
 
 def set_background(image_file):
-    """ 設定或清除背景圖片（目前可選，若無對應檔案則忽略） """
     if image_file and os.path.exists(image_file):
         try:
             wn.addshape(image_file)
             wn.bgpic(image_file)
-        except turtle.TurtleGraphicsError:
-            print(f"Error: 無法載入圖片 {image_file}，請確保是 GIF 或 PNG 格式。")
+        except Exception:
             wn.bgcolor("#2b2b2b")
     else:
         wn.bgcolor("#2b2b2b")
 
 
-def draw_text(text, x, y, size=14, color="white", align="left", bg_color=None):
-    """繪製文字。bg_color 參數目前不在此處畫背景，由上層控制。"""
-
+def draw_text(text, x, y, size=14, color="white", align="left", limit_chars=110):
+    """
+    Draw text
+    """
     pen.goto(x, y)
     pen.color(color)
-    limit = 200
-    lines = text.split('\n')
-    final_lines = []
-    for line in lines:
-        for i in range(0, len(line), limit):
-            final_lines.append(line[i:i + limit])
 
-    for line in final_lines:
+    # Simple word wrap
+    words = text.split(' ')
+    lines = []
+    current_line = []
+    current_len = 0
+
+    for word in words:
+        # +1 for the space
+        if current_len + len(word) + 1 > limit_chars:
+            lines.append(" ".join(current_line))
+            current_line = [word]
+            current_len = len(word)
+        else:
+            current_line.append(word)
+            current_len += len(word) + 1
+    if current_line:
+        lines.append(" ".join(current_line))
+
+    for line in lines:
         pen.write(line, align=align, font=("Arial", size, "bold"))
-        pen.sety(pen.ycor() - 25)
+        # 根據字體大小動態調整行高，讓多行文本不重疊
+        pen.sety(pen.ycor() - (size + 12))
 
 
 def draw_button(x, y, w, h, text, choice_obj):
+    # Draw Button Rect
     pen.goto(x, y)
     pen.color("#1E1E1E")
     pen.begin_fill()
     for _ in range(2):
         pen.forward(w)
         pen.right(90)
-        # 將按鈕高度略微減少，讓背景露出更多
-        pen.forward(h - 10)
+        pen.forward(h)
         pen.right(90)
     pen.end_fill()
 
-    # 調整文字位置以適配較矮的按鈕，並改用白色文字
-    text_y = y - 30
-    text_x = x + 15
-    # 如果是 Back 按鈕，只移動文字位置（矩形不變）
+    # Draw Text
+    text_y = y - (h / 2 + 8)
+    text_x = x + 20
+
+    # Adjust for 'Back' button
     if isinstance(choice_obj, dict) and choice_obj.get("__type") == "back":
-        # 在目前基準上，文字往下 20、往右 40
-        text_y = y - 22
-        text_x = x + 36
+        text_x = x + (w / 2) - 15  # Center-ish
 
     pen.goto(text_x, text_y)
     pen.color("white")
@@ -138,37 +126,39 @@ def is_choice_visible(choice):
         return True
 
     house = state.get("house")
-    has_parseltongue = state.get("has_parseltongue")
+    intel = state.get("intelligence")
     has_ron = state.get("has_ron")
     has_hermione = state.get("has_hermione")
-    has_potion_bonus = state.get("has_potion_bonus")
-    has_dark_intel = state.get("has_dark_intel")
+    has_potion = state.get("has_potion_bonus")
+    has_parsel = state.get("has_parseltongue")
+    has_intel = state.get("has_dark_intel")
 
     handlers = {
         "is_slytherin": lambda: house == "Slytherin",
-        "is_gryffindor_or_ravenclaw": lambda: house in ("Gryffindor", "Ravenclaw"),
         "is_gryffindor": lambda: house == "Gryffindor",
         "is_ravenclaw": lambda: house == "Ravenclaw",
-        "has_parseltongue": lambda: has_parseltongue is True,
+        "is_gryffindor_or_ravenclaw": lambda: house in ("Gryffindor", "Ravenclaw"),
+
+        "has_parseltongue": lambda: has_parsel is True,
         "has_ron": lambda: has_ron is True,
         "no_ron": lambda: not has_ron,
         "has_hermione": lambda: has_hermione is True,
         "no_hermione": lambda: not has_hermione,
-        "no_hermione_and_potion_bonus": lambda: (not has_hermione) and has_potion_bonus is True,
-        "secret_end_available": lambda: has_parseltongue and has_dark_intel,
+
+        # New Logic Handlers for CH9
+        "no_ron_high_intel": lambda: (not has_ron) and (intel == "High"),
+        "no_ron_normal_intel": lambda: (not has_ron) and (intel != "High"),
+        "no_hermione_potion_bonus": lambda: (not has_hermione) and (has_potion is True),
+
+        "secret_end_available": lambda: has_parsel and has_intel,
     }
 
     check = handlers.get(cond)
-    if check is None:
-        # 未知條件，預設為可見，避免卡死
-        return True
-    return check()
+    return check() if check else True
+
 
 def get_background_for_node(node):
-    """根據章節或選項決定背景圖檔名。"""
     node_id = node.get("id")
-
-    # 章節背景
     chapter_bg_map = {
         "CH1": "Gif/CH1.gif",
         "CH2": "Gif/CH2.gif",
@@ -182,86 +172,73 @@ def get_background_for_node(node):
         "CH9_2": "Gif/CH9-PART2.gif",
         "CH10": "Gif/CH10.gif",
     }
-
     return chapter_bg_map.get(node_id)
 
-def get_result_bg(node_id: str, choice_index: int) -> str | None:
-    """依章節 + 選項索引回傳對應的 result 背景。
 
-    注意：choice_index 必須對應 story_data.py 裡該章節 choices 的原始順序
-    （包含被條件隱藏的選項）。如果某個組合沒有在 map 裡，就回傳 None，
-    這樣就會沿用章節背景。
-    """
-
-    result_bg_map = {
-        # CH1 三個選項 A/B/C
+def get_result_bg(node_id, choice_index):
+    key = (node_id, choice_index)
+    bg_map = {
+        # CH1
         ("CH1", 0): "Gif/CH1-A.gif",
         ("CH1", 1): "Gif/CH1-B.gif",
         ("CH1", 2): "Gif/CH1-C.gif",
-
-        # CH2 兩個選項 A/B
+        # CH2
         ("CH2", 0): "Gif/CH2-A.gif",
         ("CH2", 1): "Gif/CH2-B.gif",
-
-        # CH3 三個選項 A/B/C
+        # CH3
         ("CH3", 0): "Gif/CH3-A.gif",
         ("CH3", 1): "Gif/CH3-B.gif",
         ("CH3", 2): "Gif/CH3-C.gif",
-
-        # CH4 三個選項 A/B/C
+        # CH4
         ("CH4", 0): "Gif/CH4-A.gif",
         ("CH4", 1): "Gif/CH4-B.gif",
         ("CH4", 2): "Gif/CH4-C.gif",
-
-        # CH5 三個選項 A/B/C（C 只有 Slytherin 看得到）
+        # CH5
         ("CH5", 0): "Gif/CH5-A.gif",
         ("CH5", 1): "Gif/CH5-B.gif",
         ("CH5", 2): "Gif/CH5-C.gif",
-
-        # CH6 三個選項 A/B/C
+        # CH6
         ("CH6", 0): "Gif/CH6-A.gif",
         ("CH6", 1): "Gif/CH6-B.gif",
-
-        # CH7 四個選項 A/B/C/D（依不同學院顯示）
+        # CH7
         ("CH7", 0): "Gif/CH7-1A.gif",
         ("CH7", 1): "Gif/CH7-1B.gif",
         ("CH7", 2): "Gif/CH7-2A.gif",
         ("CH7", 3): "Gif/CH7-2B.gif",
-
-        # CH8 兩個選項 A/B（B 需要爬說嘴）
+        # CH8
         ("CH8", 0): "Gif/CH8-A.gif",
-        ("CH8", 1): "Gif/CH8-B.gif",
-
-        # CH9_1 兩個選項 A/B（有 Ron / 沒 Ron →智力高, 智力低, 作弊）
-        ("CH9_1", 0): "Gif/CH9-PART1-S1-A.gif",
-        ("CH9_1", 1): "Gif/CH9-PART1-S2-A1.gif",
-        ("CH9_1", 2): "Gif/CH9-PART1-S2-A2.gif",
-        ("CH9_1", 3): "Gif/CH9-PART1-S2-B.gif",
-
-        # CH9_2 三個選項 A/B/C（有 Hermione / 沒 Hermione / 沒 H 但有藥水）
-        ("CH9_2", 0): "Gif/CH9-PART2-S1.gif",
-        ("CH9_2", 1): "Gif/CH9-PART2-S2-A.gif",
-        ("CH9_2", 2): "Gif/CH9-PART2-S2-B.gif",
-
-        # CH10 5個結局 A/B/C/D/E
+        ("CH8", 1): "Gif/CH8-B.gif",  # Parseltongue moved to index 1
+        ("CH8", 2): "Gif/CH8-C.gif",  # Attack/Die
+        # CH9_1
+        ("CH9_1", 0): "Gif/CH9-PART1-S1-A.gif",  # With Ron
+        ("CH9_1", 1): "Gif/CH9-PART1-S2-A1.gif",  # Solo High Intel
+        ("CH9_1", 2): "Gif/CH9-PART1-S2-A2.gif",  # Solo Normal Intel
+        ("CH9_1", 3): "Gif/CH9-PART1-S2-B.gif",  # Cheat
+        # CH9_2
+        ("CH9_2", 0): "Gif/CH9-PART2-S1.gif",  # Hermione
+        ("CH9_2", 1): "Gif/CH9-PART2-S2-B.gif",  # Potion Bonus
+        ("CH9_2", 2): "Gif/CH9-PART2-S2-A.gif",  # Random
+        # CH10
         ("CH10", 0): "Gif/CH10-S1-A.gif",
         ("CH10", 1): "Gif/CH10-S1-B.gif",
         ("CH10", 2): "Gif/CH10-S2-A.gif",
         ("CH10", 3): "Gif/CH10-S2-B.gif",
         ("CH10", 4): "Gif/CH10-SPECIAL.gif",
     }
-    return result_bg_map.get((node_id, choice_index))
+    return bg_map.get(key)
+
 
 def update_screen():
     pen.clear()
     button_zones.clear()
 
-    # 1. 背景圖片
+    # Draw Background
     bg_image = get_background_for_node(current_node)
     set_background(bg_image)
 
-    # 2. 上方背景條（由這裡統一繪製，避免多次覆蓋文字）
-    top_bar_height = 100
+    # 1. 繪製上方黑色遮罩 (Top Bar)
+    # 高度設為 90，確保能蓋住狀態列和劇情文字的背景，讓文字更清楚
+    top_bar_height = 90
     pen.goto(-WIDTH / 2, HEIGHT / 2)
     pen.color("#111111")
     pen.begin_fill()
@@ -272,31 +249,30 @@ def update_screen():
         pen.right(90)
     pen.end_fill()
 
-    # 3. 統一左邊界座標，讓狀態列、劇情靠左上角顯示
-    left_x = -WIDTH / 2 + 20
+    left_x = -WIDTH / 2 + 30
 
-    # 狀態列（左上角，略微貼近頂端，再向上 10）
+    # 2. 狀態列 (Status Text)
+    # 稍微往上移一點 (HEIGHT/2 - 30)
     status = build_status_text()
-    draw_text(status, left_x, HEIGHT / 2 - 20, size=10, color="burlywood1")
+    draw_text(status, left_x, HEIGHT / 2 - 30, size=10, color="burlywood1", limit_chars=130)
 
-    # 劇情文字（緊接在狀態列下方，同樣再向上 10）
-    draw_text(current_node["text"], left_x, HEIGHT / 2 - 50, size=15, color="white")
+    # 3. 劇情文字 (Story Text)
+    # 往下移到 HEIGHT/2 - 80，與狀態列拉開距離
+    draw_text(current_node["text"], left_x, HEIGHT / 2 - 80, size=15, color="white", limit_chars=130)
 
-    # 3. 選項按鈕（目前不做條件過濾，直接顯示所有 choices）
+    # 4. 選項按鈕 (Choices)
     choices = [c for c in current_node.get("choices", []) if is_choice_visible(c)]
-    # 調整選項區塊的起始位置與間距，讓選項之間的距離縮小 20
-    start_y = -140
-    step_y = 60  # 原本 80，現在縮小 20
-    for i, choice in enumerate(choices):
-        draw_button(-300, start_y - (i * step_y), 600, 60, choice["text"], choice)
 
-    # 4. 若有上一章可回，畫一個 Back 按鈕在畫面最右上角
+    # 讓按鈕區整體下移，避免撞到劇情文字
+    start_y = -120
+    step_y = 65
+
+    for i, choice in enumerate(choices):
+        draw_button(-300, start_y - (i * step_y), 600, 55, choice["text"], choice)
+
+    # Draw Back Button
     if history:
-        btn_w, btn_h = 100, 40
-        margin = 10
-        back_x = WIDTH / 2 - btn_w - margin
-        back_y = HEIGHT / 2 - margin + 10
-        draw_button(back_x, back_y, btn_w, btn_h, "Back", {"__type": "back"})
+        draw_button(WIDTH / 2 - 120, HEIGHT / 2 - 20, 100, 40, "Back", {"__type": "back"})
 
     wn.update()
 
@@ -335,72 +311,59 @@ def on_click(x, y):
         update_screen()
         return
 
-    # 一般章節畫面：判斷點到哪個選項或 Back 按鈕
+    # Normal Screen Logic
     for btn in button_zones:
         bx1, by1, bx2, by2, obj = btn
         if bx1 <= x <= bx2 and by2 <= y <= by1:
-            # 先處理 Back 按鈕
+
+            # Back Button
             if isinstance(obj, dict) and obj.get("__type") == "back":
                 if history:
-                    last_node_id, prev_state = history.pop()
-                    state = prev_state
-                    current_node = get_node(nodes, last_node_id)
+                    last_id, last_state = history.pop()
+                    state = last_state
+                    current_node = get_node(nodes, last_id)
                     update_screen()
                 return
 
-            # 其餘情況為一般劇情選項
+            # Choice Button
             choice = obj
-            # 找出這個 choice 在當前節點 choices 中的索引，以便選擇對應 result 背景
-            all_choices = current_node.get("choices", [])
-            try:
-                choice_index = all_choices.index(choice)
-            except ValueError:
-                choice_index = -1
 
-            # 在狀態被修改之前，先把當前章節與狀態快照存入歷史
+            raw_choices = current_node.get("choices", [])
+            idx = raw_choices.index(choice) if choice in raw_choices else -1
+
             history.append((current_node["id"], state.copy()))
 
-            next_node = apply_choice(choice, state, nodes, current_node_id=current_node["id"])
+            next_node = apply_choice(choice, state, nodes)
 
-            # 切換到 result 模式
             is_showing_result = True
             pending_next_node = next_node
-            pending_is_end = next_node is None
+            pending_is_end = (next_node is None)
 
             pen.clear()
             button_zones.clear()
 
-            # 設定對應 result 背景（若有設定）
-            result_bg = get_result_bg(current_node.get("id"), choice_index)
-            set_background(result_bg)
+            res_bg = get_result_bg(current_node["id"], idx)
+            set_background(res_bg)
 
-            # 在 result 畫面也使用相同的頂部背景條與狀態列 layout
-            top_bar_height = 100
+            # Draw Top Bar for Result
             pen.goto(-WIDTH / 2, HEIGHT / 2)
             pen.color("#111111")
             pen.begin_fill()
             for _ in range(2):
                 pen.forward(WIDTH)
                 pen.right(90)
-                pen.forward(top_bar_height)
+                pen.forward(90)  # Match normal screen (The Top Bar)
                 pen.right(90)
             pen.end_fill()
 
-            left_x = -WIDTH / 2 + 20
-
-            # 狀態列（與章節畫面一致，同樣上移 20）
+            left_x = -WIDTH / 2 + 30
             status = build_status_text()
-            draw_text(status, left_x, HEIGHT / 2 - 20, size=10, color="burlywood1")
+            draw_text(status, left_x, HEIGHT / 2 - 30, size=10, color="burlywood1", limit_chars=130)
 
-            # 顯示這個選項的 result（如果有），否則提示點擊繼續
-            result_y = HEIGHT / 2 - 50
-            if "result" in choice and choice["result"]:
-                draw_text(choice["result"], left_x, result_y, size=15, color="white")
-            else:
-                draw_text("(No extra result text) Click to continue...", left_x, result_y, size=14, color="white")
+            res_text = choice.get("result", "...")
+            draw_text(res_text, left_x, HEIGHT / 2 - 60, size=15, color="yellow", limit_chars=90)
+            draw_text("(Click anywhere to continue)", left_x, HEIGHT / 2 - 80, size=12, color="gray")
 
-            # 提示文字放在稍下方
-            draw_text("(Click to continue)", left_x, result_y - 45, size=12, color="burlywood1")
             wn.update()
             return
 
@@ -409,7 +372,3 @@ def run_gui():
     wn.onscreenclick(on_click)
     update_screen()
     turtle.mainloop()
-
-
-if __name__ == "__main__":
-    run_gui()
