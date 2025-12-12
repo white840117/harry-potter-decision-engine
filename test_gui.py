@@ -15,6 +15,10 @@ pen = turtle.Turtle()
 pen.hideturtle()
 pen.penup()
 
+is_start_screen = True  # The game starts by default displaying the cover image.
+COVER_IMAGE = "Gif/Game-Cover.gif"
+
+
 button_zones = []  # Hitbox Storage: Stores tuples of (x1, y1, x2, y2, choice_object) for click detection.
 is_showing_result = False  # State Flag: Determines if the user is viewing the result of a choice.
 pending_next_node = None
@@ -248,6 +252,14 @@ def update_screen():
     pen.clear()
     button_zones.clear()
 
+    if is_start_screen:
+        set_background(COVER_IMAGE)
+        # Add a prompt message, such as "Click to Start".
+        draw_text("Click anywhere to begin your journey...", -180, -250, size=16, color="burlywood1")
+        wn.update()
+        # If it's the start screen, after drawing the background, return immediately and don't execute the subsequent game interface drawing.
+        return
+
     # Draw Background
     bg_image = get_background_for_node(current_node)
     set_background(bg_image)
@@ -294,7 +306,15 @@ def update_screen():
 
 
 def on_click(x, y):
-    global current_node, is_showing_result, pending_next_node, pending_is_end, state, history, is_game_over
+    global current_node, is_showing_result, pending_next_node, pending_is_end, state, history, is_game_over, is_start_screen
+
+    # If the game starts, click to continue.
+    if is_start_screen:
+        # If on the Start screen, clicking anywhere will close the Start screen.
+        is_start_screen = False
+        # The screen is redrawn, which then triggers the main game logic (update_screen) and displays Chapter 1.
+        update_screen()
+        return
 
     # If the game has ended, click to close the window.
     if is_game_over:
