@@ -178,8 +178,8 @@ def get_background_for_node(node):
         "CH6": "Gif/CH6.gif",
         "CH7": "Gif/CH7.gif",
         "CH8": "Gif/CH8.gif",
-        "CH9_1": "Gif/CH9_1.gif",
-        "CH9_2": "Gif/CH9_2.gif",
+        "CH9_1": "Gif/CH9-PART1.gif",
+        "CH9_2": "Gif/CH9-PART2.gif",
         "CH10": "Gif/CH10.gif",
     }
 
@@ -210,7 +210,7 @@ def get_result_bg(node_id: str, choice_index: int) -> str | None:
 
         # CH4 三個選項 A/B/C
         ("CH4", 0): "Gif/CH4-A.gif",
-        ("CH4", 1): "Gif/CH4-B.gif",#图没跳 sovled
+        ("CH4", 1): "Gif/CH4-B.gif",
         ("CH4", 2): "Gif/CH4-C.gif",
 
         # CH5 三個選項 A/B/C（C 只有 Slytherin 看得到）
@@ -223,28 +223,32 @@ def get_result_bg(node_id: str, choice_index: int) -> str | None:
         ("CH6", 1): "Gif/CH6-B.gif",
 
         # CH7 四個選項 A/B/C/D（依不同學院顯示）
-        ("CH7", 0): "Gif/CH7-1A.gif", #图没对上-sovled
+        ("CH7", 0): "Gif/CH7-1A.gif",
         ("CH7", 1): "Gif/CH7-1B.gif",
-        ("CH7", 2): "Gif/CH7-2A.gif",#需添加
+        ("CH7", 2): "Gif/CH7-2A.gif",
         ("CH7", 3): "Gif/CH7-2B.gif",
 
         # CH8 兩個選項 A/B（B 需要爬說嘴）
         ("CH8", 0): "Gif/CH8-A.gif",
         ("CH8", 1): "Gif/CH8-B.gif",
 
-        # CH9_1 兩個選項 A/B（有 Ron / 沒 Ron）
-        ("CH9_1", 0): "Gif/CH9_1_A.gif",
-        ("CH9_1", 1): "Gif/CH9_1_B.gif",
+        # CH9_1 兩個選項 A/B（有 Ron / 沒 Ron →智力高, 智力低, 作弊）
+        ("CH9_1", 0): "Gif/CH9-PART1-S1-A.gif",
+        ("CH9_1", 1): "Gif/CH9-PART1-S2-A1.gif",
+        ("CH9_1", 2): "Gif/CH9-PART1-S2-A2.gif",
+        ("CH9_1", 3): "Gif/CH9-PART1-S2-B.gif",
 
         # CH9_2 三個選項 A/B/C（有 Hermione / 沒 Hermione / 沒 H 但有藥水）
-        ("CH9_2", 0): "Gif/CH9_2_A.gif",
-        ("CH9_2", 1): "Gif/CH9_2_B.gif",
-        ("CH9_2", 2): "Gif/CH9_2_C.gif",
+        ("CH9_2", 0): "Gif/CH9-PART2-S1.gif",
+        ("CH9_2", 1): "Gif/CH9-PART2-S2-A.gif",
+        ("CH9_2", 2): "Gif/CH9-PART2-S2-B.gif",
 
-        # CH10 三個結局 A/B/C
-        ("CH10", 0): "Gif/CH10-A.gif",      # 可用 "Gif/CH10_true.gif" 之類
-        ("CH10", 1): "Gif/CH10-B.gif",
-        ("CH10", 2): "Gif/CH10-C.gif",      # 可用 "Gif/CH10_villain.gif" 之類
+        # CH10 5個結局 A/B/C/D/E
+        ("CH10", 0): "Gif/CH10-S1-A.gif",
+        ("CH10", 1): "Gif/CH10-S1-B.gif",
+        ("CH10", 2): "Gif/CH10-S2-A.gif",
+        ("CH10", 3): "Gif/CH10-S2-B.gif",
+        ("CH10", 4): "Gif/CH10-SPECIAL.gif",
     }
     return result_bg_map.get((node_id, choice_index))
 

@@ -27,19 +27,19 @@ def effect_gain_malfoy(state):
 
 
 def effect_set_gryffindor(state):
-    # 分院到葛來分多，智力普通，和 Ron/Hermione 成為朋友
+    # 分院到葛來分多，智力普通，暫無 Gryffindor 朋友
     state["house"] = "Gryffindor"
     state["intelligence"] = "Normal"
-    state["has_ron"] = True
-    state["has_hermione"] = True
+    # state["has_ron"] = False
+    # state["has_hermione"] = False
 
 
 def effect_set_slytherin(state):
     # 分院到史萊哲林，智力高，暫無 Gryffindor 朋友
     state["house"] = "Slytherin"
     state["intelligence"] = "High"
-    state["has_ron"] = False
-    state["has_hermione"] = False
+    # state["has_ron"] = False
+    # state["has_hermione"] = False
 
 
 def effect_set_ravenclaw(state):
@@ -307,7 +307,7 @@ def build_story():
                 "effect": None,
             },
             {
-                "text": "[Choice C] (Requires Parseltongue) Listen carefully to the dark figure's whispers.",
+                "text": "[Choice C] (Needs Parseltongue) Listen carefully to the dark figure's whispers.",
                 "result": "You understand the snake-like hissing and realize it is a weakened Voldemort. "
                            "You obtain [Intel: Voldemort's Weakness].",
                 "next_id": "CH9_1",
@@ -333,7 +333,7 @@ def build_story():
             },
             {
                 "text": "[Choice A] Play the game yourself, sacrificing pieces.",
-                "result": "If [Intelligence = High], you barely manage to win; if not, you lose the battle.",
+                "result": "If your Intelligence is High, you barely manage to win; if not, you lose the battle.",
                 "next_id": "CH9_2",  # 之後可在 main 中根據智力判定是否 BAD END
                 "effect": None,
                 "condition": "no_ron",
@@ -341,7 +341,7 @@ def build_story():
             {
                 "text": "[Choice B] Try to cheat.",
                 "result": "You break the rules, and the enchanted pieces turn on you. [BAD END - Crushed].",
-                "next_id": None,
+                "next_id": None,  # BAD END with Cheat
                 "effect": None,
                 "condition": "no_ron",
             },
