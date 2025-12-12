@@ -1,6 +1,9 @@
 """story_data.py
 Stores all story nodes and logic.
 """
+# =========================================
+#  Part 1: Story Effects & Definitions
+# =========================================
 
 
 def effect_awaken_magic(state):
@@ -45,8 +48,62 @@ def effect_gain_hermione(state):
 def effect_gain_dark_intel(state):
     state["has_dark_intel"] = True
 
+# =========================================
+#  Part 2: Core Logic Functions (Moved from main.py)
+# =========================================
+
+
+def create_initial_state():
+    return {
+        "house": None,
+        "magic_awakened": False,
+        "has_parseltongue": False,
+        "intelligence": "Normal",  # Normal / High
+        "has_potion_bonus": False,
+        "has_dark_intel": False,
+        "has_ron": False,
+        "has_hermione": False,
+        "has_malfoy": False,
+    }
+
+
+def get_node(nodes, node_id):
+    return nodes.get(node_id)
+
+
+def apply_choice(choice, state, nodes):
+    """
+    Updates state and returns the next node.
+    """
+    # 1. Execute Side Effects: Modify player attributes (e.g., add items, change House).
+    if choice.get("effect"):
+        choice["effect"](state)
+
+    # 2. Transition: Determine the next story node. Returns None if the game ends.
+    next_id = choice.get("next_id")
+
+    if next_id is None:
+        return None  # End of game
+
+    return get_node(nodes, next_id)
+
+
+def get_story():
+    return build_story()
+
+# =========================================
+#  Part 3: Story Content (Nodes)
+# =========================================
+
 
 def build_story():
+    """
+    Constructs the story graph.
+    Each node represents a scene and contains:
+    - id: Unique identifier
+    - text: Narrative content
+    - choices: List of options (dictionary with text, result, next_id, condition, effect)
+    """
     nodes = {}
 
     # --- Chapter 1 ---
@@ -171,16 +228,15 @@ def build_story():
             },
             {
                 "text": "Talk back: 'Why don't you ask Hermione?'",
-                "result": "You get detention.",
+                "result": "You get detention for your cheek.",
                 "next_id": "CH6",
-                "condition": "is_gryffindor_or_ravenclaw",
             },
             {
                 "text": "Speak to Snape after class (Show Talent).",
                 "result": "Snape is impressed and teaches you advanced skills. [Potion Bonus Obtained]",
                 "next_id": "CH6",
                 "effect": effect_gain_potion_bonus,
-                "condition": "is_slytherin",
+                "condition": "is_slytherin_or_ravenclaw",
             },
         ],
     }
@@ -229,13 +285,13 @@ def build_story():
             },
             {
                 "text": "Spy on Snape (Ignore the Troll).",
-                "result": "You see Snape's leg wound. You remain a lone wolf.",
+                "result": "You see Snape's leg wound. Hermione dropped out of school.",
                 "next_id": "CH8",
                 "condition": "is_slytherin",
             },
             {
                 "text": "Disobey Malfoy and save Hermione.",
-                "result": "You save her, but your own house ostracizes you.",
+                "result": "You save her, but your own House ostracizes you.",
                 "next_id": "CH8",
                 "effect": effect_gain_hermione,
                 "condition": "is_slytherin",
@@ -271,6 +327,7 @@ def build_story():
         ],
     }
 
+    # Chapter 9 Logic: Survival depends on having a teammate (Ron) or High Intelligence.
     # --- Chapter 9 Part 1 (Chess) ---
     nodes["CH9_1"] = {
         "id": "CH9_1",
@@ -342,6 +399,7 @@ def build_story():
         ],
     }
 
+    # Chapter 10 Logic: Contains multiple endings based on House and specific items/skills.
     # --- Chapter 10 (Ending) ---
     nodes["CH10"] = {
         "id": "CH10",
@@ -383,6 +441,7 @@ def build_story():
                 "text": "[Parseltongue] 'Stop. Don't touch him.'",
                 "result": "[SECRET END] You disrupt Voldemort using his own language and weakness.",
                 "next_id": None,
+                #  Hidden Path: Requires both Parseltongue (CH1) and Dark Intel (CH8).
                 "condition": "secret_end_available",
             },
         ],

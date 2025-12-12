@@ -1,0 +1,281 @@
+Game Title: Harry Potter: Decisions of Destiny
+=============================================================== 
+Version: 3.2 (Final Revision)
+Notes:
+1. Based on V3 architecture, maintaining simplicity.
+2. Fixed the source of intelligence in Chapter 9.
+3. Fixed the hidden ending conditions in Chapter 10 (requires both skill and information).
+==============================================================
+
+【Chapter 1: The Vanishing Glass】
+Scene: Dudley pushes you away and presses against the glass. The python is looking at you.
+
+[Option A] Stare angrily at the glass, imagining it disappear.
+
+-> Result: The glass disappears, Dudley falls into the water.
+
+-> Status Update: [Magic Awakening]
+
+-> Jump to: Chapter Two
+
+[Option B] Swallow your anger and walk away silently.
+
+-> Result: [BAD END - Ordinary Ending] You suppressed your talent, spending your entire life in the storeroom under the stairs.
+
+[Option C] Try speaking to the snake with a hissing sound.
+
+-> Result: The snake responded, "Brazil, that's my home."
+
+-> Skill Acquired: [Parseltongue]
+
+-> Jump to: Chapter Two
+
+==============================================================
+
+[Chapter Two: Hagrid and the Keeper of Keys]
+Scene: A stormy night. Hagrid bursts through the door and hands you a flattened cake.
+
+[Option A] Eat the cake and ask about your background.
+
+-> Result: You learn that your parents were heroes killed by Voldemort.
+
+-> Jump to: Chapter Three
+
+[Option B] Refuse to believe in magic.
+
+-> Result: [BAD END - Missed Opportunity] Hagrid leaves, and you lose your chance to enroll.
+
+=============================================================
+
+【Chapter 3: Socializing on the Hogwarts Express】
+Scene: On the Hogwarts Express. Ron enters to find a seat, then Malfoy appears and provokes him.
+
+[Option A] Offer Ron a snack, ignoring Malfoy.
+
+-> Result: Become friends with Ron.
+
+-> Jump to: Chapter 4
+
+[Option B] Think Ron is shabby, accept Malfoy's handshake.
+
+-> Result: Form an alliance with Malfoy, Ron leaves injured.
+
+-> Jump to: Chapter 4
+
+[Option C] Ignore everyone, read alone.
+
+-> Result: Become a lone wolf.
+
+-> Jump to: Chapter 4
+
+===============================================================
+
+【Chapter 4: The Sorting Hat's Decision】
+
+*** Core Branching Point: Deciding Subsequent Teammates and Route ***
+
+[Option A] "No Slytherin!" (Courage)
+
+-> Result: Sorted into Gryffindor.
+
+-> Attribute: Intelligence = Average
+
+-> Acquired Teammates: Ron, Hermione (Unlocked)
+
+-> Route Locked: Canon Hero Route
+
+[Option B] "I want to become powerful, to become famous!" (Ambition)
+
+-> Result: Sorted into Slytherin.
+
+-> Attribute: [Intelligence = High]
+
+-> Acquired Teammate: Malfoy (This route usually doesn't have Hermione's assistance)
+
+-> Route Lock: Ambition/Darkening Route
+
+[Option C] "I want to pursue wisdom." (Wisdom)
+
+-> Result: Assigned to [Ravenclaw].
+
+-> Attribute: [Intelligence = High]
+
+-> Route Lock: Solo Puzzle Route
+
+=================================================================
+
+[Chapter 5: The Potions Master's Challenge]
+Scene: Roll call in Snape's class.
+
+[Option A] Honestly answer "I don't know."
+
+-> Result: Gryffin loses points / Other houses ignore.
+
+-> Jump to: Chapter Six
+
+[Option B] Talk back: "Why didn't you ask Hermione?"
+
+-> Result: Solitary confinement, missing a learning opportunity.
+
+-> Jump to: Chapter Six
+
+[Option C] [Condition: Intelligence = High] Privately seek out Snape after class to demonstrate your talent.
+
+-> Plot: You showed a thirst for power, and Snape made an exception and gave you some pointers.
+
+-> Skill Acquisition: [Potions Bonus]
+
+-> Jump to: Chapter Six
+
+==============================================================
+
+[Chapter Six: The Midnight Duel]
+Scene: Accidentally enters the restricted area on the third floor, facing a locked door.
+
+[Option A] Use "Alohamera" to unlock it.
+
+-> Result: Cerberus is found.
+
+-> Jump to Chapter 7
+
+[Option B] Surrender or escape fails.
+
+-> Result: [BAD END - Dropped out]
+
+=============================================================
+
+【Chapter 7: The Troll】
+
+*** Plot Branching Point ***
+
+[Situation 1: Gryffindor / Ravenclaw Route]
+
+[Option A] Rush to save Hermione, stick her nose in!
+
+-> Result: The 【Iron Triangle Bond】 is formed. Hermione joins the party.
+
+-> Jump to Chapter 8
+
+[Option B] Run away to find the teacher.
+
+-> Result: [BAD END - Broken Friendship] Hermione is seriously injured and drops out of school; the difficulty of subsequent levels increases significantly.
+
+[Scenario 2: Slytherin Route]
+
+[Option A] Listen to Malfoy: "Ignore that Muggle, let's follow Snape."
+
+-> Result: Witness the wound on Snape's leg. Hermione drops out of school, and you become a cold-blooded lone wolf.
+
+-> Status Update: [No Hermione Support]
+
+-> Jump to: Chapter 8
+
+[Option B] Disobey Malfoy's advice and go to rescue Hermione.
+
+-> Result: You rescue her but are ostracized by Slytherin. Hermione is suspicious of you.
+
+-> Jump to: Chapter 8
+
+===============================================================
+
+[Chapter 8: The Forbidden Forest]
+Scene: Encounter a shadow drinking blood.
+
+[Option A] Stay put and wait for rescue. -> Result: Centaur Frenzel comes to the rescue.
+
+-> Jump to: Chapter 9
+
+[Hidden Option B] [Condition: Must possess [Crawler's Mouth]] Listen carefully to the whispers of the shadowy figure.
+
+-> Plot: You understand Parseltongue and learn that it is Voldemort, and that he is extremely weak.
+
+-> Information Obtained: [The Dark Lord's Weakness]
+
+-> Jump to: Chapter 9
+
+[Option C] Attack or flee.
+
+-> Result: [BAD END - Death]
+
+================================================================
+
+【Chapter 9 Part 1: Wizard's Chess】
+
+[Situation 1: Teammate "Ron"]
+
+[Option A] Agree to Ron's sacrifice.
+
+-> Result: Ron falls, you win with tears in your eyes.
+
+-> Jump to: Chapter 9 Part 2
+
+[Scenario 2: No Ron (Slytherin/Lone Wolf)]
+
+[Option A] Play the game yourself, sacrificing a piece.
+
+-> Judgment: If [Intelligence = High] (Ravenclaw/Slytherin) -> Win.
+
+-> Judgment: If [Intelligence = Normal] -> [BAD END - Game Loss]
+
+[Option B] Cheate.
+
+-> Result: [BAD END - Killed]
+
+===============================================================
+
+【Chapter 9 Part 2: The Potions Fire】
+Scene: Black flames block the way, seven potions are on the table.
+
+[Scenario 1: With Hermione as a teammate]
+
+-> Story: Hermione instantly solves the puzzle and points out the correct bottle.
+
+-> Skip to Chapter 10
+
+[Scenario 2: Without Hermione (Slytherin/Lone Wolf)]
+
+[Option A] Drink any bottle.
+
+-> Result: [BAD END - Death by Poisoning] Chance of death.
+
+[Hidden Option B] [Condition: Requires Potions skill bonus] Analyze the scent.
+
+-> Story: You remember Snape's teachings and successfully find the antidote.
+
+-> Skip to Chapter 10
+
+==============================================================
+
+[Chapter 10: The Final Battle (The Man with Two Faces)]
+Scene: Facing Quirrell and Voldemort.
+
+[Scenario 1: Gryffindor (Canon)]
+
+[Option A] "I will never join you!" (Resistance)
+
+-> Result: [TRUE END - The Beginning of a Legend] Your mother's love protected you, and Gryffindor won the House Cup.
+
+[Option B] Hand over the stone.
+
+-> Result: [BAD END - Darkness Falls]
+
+[Scenario 2: Slytherin (Ambition)]
+
+[Option A] "Teach me dark magic, and I'll give you the stone." (Join)
+
+-> Result: [VILLAIN END - The Dark Lord's Apprentice] You became the most powerful Death Eater in history.
+
+[Option B] "You are too weak; I belong to no one!" (Betrayal)
+
+-> Result: [RIVAL END - The Birth of a New Dark Lord] You used the stone's power to destroy Quirrell, escaped with the stone, and became the third force.
+
+[Special Circumstances: Requires both [Parabolic Talk] and the information [The Dark Lord's Weakness]]
+
+[Hidden Option C] Command Quirrell in Parseltongue: "Stop! Don't touch him!"
+
+-> Plot: Using the information obtained in Chapter 8, you interfered with Voldemort's control over his host using Parseltongue.
+
+-> Result: [SECRET END - A Cunning Victory] You won through wisdom rather than brute force, becoming Hogwarts's smartest student.
+
+=============================================================
+End of File
