@@ -279,12 +279,12 @@ def update_screen():
 
     left_x = -WIDTH / 2 + 30
 
-    # 2. 狀態列 (Status Text)
+    # 2. Status Text
     # Move it up slightly. (HEIGHT/2 - 30)
     status = build_status_text()
     draw_text(status, left_x, HEIGHT / 2 - 30, size=10, color="burlywood1", limit_chars=130)
 
-    # 3.Story Text
+    # 3. Story Text
     # move to HEIGHT/2 - 80，Keep a distance from the status text
     draw_text(current_node["text"], left_x, HEIGHT / 2 - 80, size=15, color="white", limit_chars=130)
 

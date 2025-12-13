@@ -4,7 +4,7 @@ Starts the Turtle GUI event loop.
 """
 
 if __name__ == "__main__":
-    from test_gui import run_gui
+    from story_gui import run_gui
 
     run_gui()
 
